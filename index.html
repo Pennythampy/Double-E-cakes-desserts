@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penny Thampy | Operations Specialist & Creative Consultant</title>
+  <meta name="description" content="Personal website of Penny Thampy, Operations Specialist & Creative Consultant based in Petaling Jaya, Malaysia, focusing on project coordination, family travel planning, and education." />
+  <meta property="og:title" content="Penny Thampy | Operations Specialist & Creative Consultant" />
+  <meta property="og:description" content="Personal website of Penny Thampy, Operations Specialist & Creative Consultant based in Petaling Jaya, Malaysia." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Playfair Display for editorial headings, Plus Jakarta Sans for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* --------------------------------------------------
+       CSS RESET & DESIGN TOKENS
+       -------------------------------------------------- */
+    :root {
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      
+      --color-canvas: #FAF9F6;
+      --color-surface: #FFFFFF;
+      --color-surface-muted: #F4F1EA;
+      --color-surface-hover: #ECE7DE;
+      
+      --color-text-primary: #1C1917;
+      --color-text-secondary: #57534E;
+      --color-text-muted: #78716C;
+      --color-border: #E7E5E4;
+      --color-border-strong: #D6D3D1;
+      
+      --color-accent: #0F172A;
+      --color-accent-hover: #1E293B;
+      --color-highlight: #9A6A38;
+      --color-highlight-soft: rgba(154, 106, 56, 0.08);
+
+      --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
+      --shadow-md: 0 4px 12px rgba(28, 25, 23, 0.05), 0 1px 2px rgba(28, 25, 23, 0.03);
+      --shadow-lg: 0 12px 30px rgba(28, 25, 23, 0.08), 0 4px 8px rgba(28, 25, 23, 0.02);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+
+      --container-max: 1140px;
+      --transition-fast: 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-smooth: 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--color-canvas);
+      color: var(--color-text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      color: var(--color-text-primary);
+    }
+
+    /* Selection */
+    ::selection {
+      background: var(--color-highlight-soft);
+      color: var(--color-accent);
+    }
+
+    /* Accessibility Focus */
+    :focus-visible {
+      outline: 2px solid var(--color-highlight);
+      outline-offset: 3px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Layout Utility */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    /* --------------------------------------------------
+       HEADER & NAVIGATION (Top Bar Contract: 3 Zones)
+       -------------------------------------------------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4.5rem;
+      gap: 2rem;
+    }
+
+    /* Zone 1: Brand */
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--color-text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-monogram {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--radius-full);
+      background: var(--color-accent);
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition-fast);
+    }
+
+    .brand-link:hover .brand-monogram {
+      transform: scale(1.05);
+    }
+
+    /* Zone 2: Navigation Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-item-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      white-space: nowrap;
+      position: relative;
+      padding: 0.25rem 0;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-item-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 1.5px;
+      background: var(--color-highlight);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-item-link:hover {
+      color: var(--color-text-primary);
+    }
+
+    .nav-item-link:hover::after {
+      width: 100%;
+    }
+
+    /* Zone 3: Primary Action */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .btn-header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-accent);
+      color: #FFFFFF;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-header-cta:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Mobile Hamburger */
+    .mobile-menu-btn {
+      display: none;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--radius-sm);
+      color: var(--color-text-primary);
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+    }
+
+    /* Mobile Dropdown Menu */
+    .mobile-menu-drawer {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mobile-menu-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mobile-nav-link {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      display: block;
+      padding: 0.35rem 0;
+    }
+
+    /* --------------------------------------------------
+       HERO SECTION
+       -------------------------------------------------- */
+    .hero-section {
+      padding: 5rem 0 4.5rem;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-kicker-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-highlight);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 4vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--color-text-primary);
+      margin-bottom: 1.35rem;
+      text-wrap: balance;
+    }
+
+    .hero-bio {
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--color-text-secondary);
+      margin-bottom: 2rem;
+      max-width: 38rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.25rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.65rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-accent);
+      color: #FFFFFF;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-1.5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.65rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-strong);
+      color: var(--color-text-primary);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-surface-hover);
+      border-color: var(--color-text-secondary);
+      transform: translateY(-1.5px);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-sep {
+      color: var(--color-border-strong);
+    }
+
+    /* Hero Visual Card */
+    .hero-visual-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .avatar-frame {
+      width: 130px;
+      height: 130px;
+      border-radius: var(--radius-full);
+      padding: 4px;
+      background: linear-gradient(135deg, var(--color-highlight), #C4A480, var(--color-border));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-full);
+      background: var(--color-surface-muted);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-placeholder {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--color-highlight);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, #FAF7F2 40%, #EFE8DC 100%);
+    }
+
+    .avatar-location-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8125rem;
+      color: var(--color-text-secondary);
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-visual-name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-visual-role {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      width: 100%;
+      border-top: 1px solid var(--color-border);
+      padding-top: 1.25rem;
+    }
+
+    .hero-stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-stat-num {
+      font-family: var(--font-body);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-stat-lbl {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* --------------------------------------------------
+       SECTION HEADERS (Consistent & Editorial)
+       -------------------------------------------------- */
+    .section-spacing {
+      padding: 5rem 0;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .section-header-block {
+      margin-bottom: 3rem;
+      max-width: 42rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-highlight);
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--color-text-primary);
+      margin-bottom: 0.85rem;
+      text-wrap: balance;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+
+    /* --------------------------------------------------
+       ABOUT ME SECTION
+       -------------------------------------------------- */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .about-narrative {
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: var(--color-text-secondary);
+    }
+
+    .about-narrative p {
+      margin-bottom: 1.5rem;
+    }
+
+    .about-narrative p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-narrative strong {
+      color: var(--color-text-primary);
+      font-weight: 600;
+    }
+
+    .about-pillars-box {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-box-heading {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .philosophy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .philosophy-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .philosophy-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .philosophy-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-highlight);
+    }
+
+    .philosophy-desc {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+    }
+
+    .about-quote-box {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .quote-text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.9375rem;
+      color: var(--color-text-primary);
+      line-height: 1.55;
+    }
+
+    /* --------------------------------------------------
+       CORE FOCUS / SKILLS SECTION (3-Column Grid)
+       -------------------------------------------------- */
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .focus-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 2.25rem 1.75rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+      position: relative;
+    }
+
+    .focus-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .focus-icon-circle {
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-md);
+      background: var(--color-surface-muted);
+      color: var(--color-text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.35rem;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .focus-card:hover .focus-icon-circle {
+      background: var(--color-accent);
+      color: #FFFFFF;
+    }
+
+    .focus-card-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      line-height: 1.3;
+      margin-bottom: 0.85rem;
+    }
+
+    .focus-card-desc {
+      font-size: 0.9375rem;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .focus-facets-list {
+      border-top: 1px solid var(--color-border);
+      padding-top: 1rem;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .focus-facet-item {
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .focus-facet-item::before {
+      content: '—';
+      color: var(--color-highlight);
+      font-weight: 600;
+    }
+
+    /* --------------------------------------------------
+       HIGHLIGHTS & MILESTONES SECTION
+       -------------------------------------------------- */
+    .highlights-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .filter-tab:hover {
+      color: var(--color-text-primary);
+      border-color: var(--color-border-strong);
+    }
+
+    .filter-tab.is-active {
+      background: var(--color-accent);
+      color: #FFFFFF;
+      border-color: var(--color-accent);
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+    }
+
+    .milestone-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .milestone-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-border-strong);
+    }
+
+    .milestone-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-highlight);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+
+    .milestone-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+    }
+
+    .milestone-desc {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--color-text-secondary);
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .milestone-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--color-border);
+      padding-top: 0.85rem;
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+    }
+
+    .milestone-impact {
+      font-weight: 500;
+      color: var(--color-text-secondary);
+    }
+
+    /* --------------------------------------------------
+       CONTACT SECTION & FOOTER
+       -------------------------------------------------- */
+    .contact-card-box {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 3.5rem 3rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .contact-info-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--color-text-primary);
+      margin-bottom: 1rem;
+      text-wrap: balance;
+    }
+
+    .contact-info-copy {
+      font-size: 1.0625rem;
+      color: var(--color-text-secondary);
+      line-height: 1.65;
+      margin-bottom: 2rem;
+    }
+
+    .contact-direct-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .direct-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.9375rem;
+      color: var(--color-text-secondary);
+    }
+
+    .direct-item-icon {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-muted);
+      color: var(--color-text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .direct-link {
+      color: var(--color-text-primary);
+      font-weight: 600;
+      transition: color var(--transition-fast);
+    }
+
+    .direct-link:hover {
+      color: var(--color-highlight);
+    }
+
+    .email-copy-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-copy-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-muted);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-primary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-copy-email:hover {
+      background: var(--color-surface-hover);
+      border-color: var(--color-border-strong);
+    }
+
+    .copy-toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #15803D;
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: all var(--transition-fast);
+      pointer-events: none;
+    }
+
+    .copy-toast.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Contact Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--color-canvas);
+      color: var(--color-text-primary);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      background: #FFFFFF;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-submit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-accent);
+      color: #FFFFFF;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+      align-self: flex-start;
+    }
+
+    .form-submit-btn:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .form-status-msg {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #15803D;
+      display: none;
+    }
+
+    .form-status-msg.is-visible {
+      display: block;
+    }
+
+    /* --------------------------------------------------
+       FOOTER
+       -------------------------------------------------- */
+    .site-footer {
+      border-top: 1px solid var(--color-border);
+      padding: 2.5rem 0;
+      margin-top: 4rem;
+      background: var(--color-surface);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .footer-link {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-link:hover {
+      color: var(--color-text-primary);
+    }
+
+    .back-to-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .back-to-top-btn:hover {
+      color: var(--color-text-primary);
+    }
+
+    /* --------------------------------------------------
+       FLOATING CUSTOMIZATION & EXPORT BAR (Editor Drawer)
+       -------------------------------------------------- */
+    .editor-trigger-btn {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-full);
+      background: var(--color-accent);
+      color: #FFFFFF;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: transform var(--transition-fast), background var(--transition-fast);
+    }
+
+    .editor-trigger-btn:hover {
+      transform: translateY(-2px);
+      background: #000000;
+    }
+
+    .editor-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-smooth);
+    }
+
+    .editor-drawer-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .editor-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      background: var(--color-surface);
+      z-index: 101;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.12);
+      transform: translateX(100%);
+      transition: transform var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .editor-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 1.5rem 1.75rem;
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .drawer-close-btn {
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border);
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .drawer-close-btn:hover {
+      color: var(--color-text-primary);
+      border-color: var(--color-border-strong);
+    }
+
+    .drawer-body {
+      padding: 1.75rem;
+      overflow-y: auto;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .drawer-help-text {
+      font-size: 0.8125rem;
+      color: var(--color-text-secondary);
+      background: var(--color-surface-muted);
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      line-height: 1.45;
+    }
+
+    .drawer-actions-footer {
+      padding: 1.25rem 1.75rem;
+      border-top: 1px solid var(--color-border);
+      background: var(--color-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .btn-download-html {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-accent);
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background var(--transition-fast);
+    }
+
+    .btn-download-html:hover {
+      background: var(--color-accent-hover);
+    }
+
+    .drawer-secondary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .btn-drawer-subtle {
+      padding: 0.6rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text-primary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-align: center;
+      transition: background var(--transition-fast);
+    }
+
+    .btn-drawer-subtle:hover {
+      background: var(--color-surface-hover);
+    }
+
+    /* --------------------------------------------------
+       RESPONSIVE BREAKPOINTS
+       -------------------------------------------------- */
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .about-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .focus-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .timeline-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-actions .btn-header-cta {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: flex;
+      }
+      .hero-section {
+        padding: 3rem 0;
+      }
+      .section-spacing {
+        padding: 3.5rem 0;
+      }
+      .contact-card-box {
+        padding: 2rem 1.5rem;
+      }
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==============================================
+       HEADER / NAVIGATION
+       ============================================== -->
+  <header class="site-header" id="top">
+    <div class="container">
+      <div class="nav-inner">
+        <!-- Zone 1: Brand / Monogram -->
+        <a href="#top" class="brand-link" aria-label="Penny Thampy Home">
+          <span class="brand-monogram" id="nav-monogram">PT</span>
+          <span id="nav-name">Penny Thampy</span>
+        </a>
+
+        <!-- Zone 2: Navigation Links -->
+        <nav class="nav-desktop" aria-label="Main Navigation">
+          <ul class="nav-links">
+            <li><a href="#about" class="nav-item-link">About</a></li>
+            <li><a href="#focus" class="nav-item-link">Focus Areas</a></li>
+            <li><a href="#highlights" class="nav-item-link">Highlights</a></li>
+            <li><a href="#contact" class="nav-item-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Zone 3: Primary Action & Mobile Menu Toggle -->
+        <div class="nav-actions">
+          <a href="#contact" class="btn-header-cta">
+            <span>Get in Touch</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg id="hamburger-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div class="mobile-menu-drawer" id="mobile-drawer" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="#about" class="mobile-nav-link" onclick="closeMobileMenu()">About</a></li>
+        <li><a href="#focus" class="mobile-nav-link" onclick="closeMobileMenu()">Focus Areas</a></li>
+        <li><a href="#highlights" class="mobile-nav-link" onclick="closeMobileMenu()">Highlights</a></li>
+        <li><a href="#contact" class="mobile-nav-link" onclick="closeMobileMenu()">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==============================================
+         HERO SECTION
+         ============================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left: Value Proposition & Intro -->
+          <div class="hero-content">
+            <div class="hero-kicker-strip">
+              <span id="hero-kicker-role">Operations Specialist</span>
+              <span>·</span>
+              <span>Creative Consultant</span>
+            </div>
+
+            <h1 class="hero-headline" id="hero-headline">
+              Orchestrating precision in operations, thoughtful journeys, and foundational learning.
+            </h1>
+
+            <p class="hero-bio" id="hero-bio">
+              Bridging systematic operational rigor with a genuine human touch. Dedicated to seamless project execution, memorable multi-generational journeys, and empowering young minds through foundational logic.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#contact" class="btn-primary">
+                <span>Get in Touch</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#about" class="btn-secondary">
+                <span>Explore Background</span>
+              </a>
+            </div>
+
+            <div class="hero-meta-row">
+              <span id="hero-location-text">📍 Petaling Jaya, Malaysia</span>
+              <span class="hero-meta-sep" aria-hidden="true">·</span>
+              <span>Open to Select Advisory & Consulting</span>
+            </div>
+          </div>
+
+          <!-- Right: Visual Profile Card & Avatar -->
+          <div class="hero-visual-card">
+            <div class="avatar-wrapper">
+              <div class="avatar-frame">
+                <div class="avatar-inner" id="avatar-container">
+                  <div class="avatar-placeholder" id="avatar-monogram-display">PT</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="avatar-location-tag">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span id="profile-location">Petaling Jaya, Malaysia</span>
+            </div>
+
+            <h2 class="hero-visual-name" id="profile-name">Penny Thampy</h2>
+            <p class="hero-visual-role" id="profile-role">Operations · Travel Strategy · Education</p>
+
+            <div class="hero-stats-row">
+              <div class="hero-stat-item">
+                <span class="hero-stat-num">12+</span>
+                <span class="hero-stat-lbl">Years Exp.</span>
+              </div>
+              <div class="hero-stat-item">
+                <span class="hero-stat-num">50+</span>
+                <span class="hero-stat-lbl">Projects</span>
+              </div>
+              <div class="hero-stat-item">
+                <span class="hero-stat-num">100%</span>
+                <span class="hero-stat-lbl">Commitment</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================
+         ABOUT ME SECTION
+         ============================================== -->
+    <section class="section-spacing" id="about">
+      <div class="container">
+        <div class="section-header-block">
+          <span class="section-eyebrow">Perspective & Philosophy</span>
+          <h2 class="section-title">A Dual Perspective: Systematic Rigor Meets Empathetic Care</h2>
+          <p class="section-subtitle">
+            Great operations are not just about spreadsheets and deadlines—they are about creating calm, dependable clarity so people can thrive.
+          </p>
+        </div>
+
+        <div class="about-layout">
+          <!-- Column 1: Narrative -->
+          <div class="about-narrative">
+            <p>
+              My professional journey thrives at the intersection of <strong>structured coordination and deep human empathy</strong>. Over the past twelve years, I have shaped operational frameworks, coordinated multi-stakeholder initiatives across Southeast Asia, and harmonized complex moving parts into smooth, stress-free realities.
+            </p>
+            <p>
+              Alongside operational leadership, my life centers on two deeply rewarding callings: <strong>multi-generational travel design</strong> and <strong>foundational logic education</strong>. Planning expeditions across diverse age brackets taught me how to balance senior comfort with youthful adventure. Tutoring young minds in mathematics and deductive logic showed me how to demystify complexity through patience and clear mental models.
+            </p>
+            <p>
+              Whether organizing cross-border project logistics, curating a three-generation heritage tour, or helping a student build confident problem-solving habits, my approach remains constant: <strong>listening deeply, designing with intention, and executing with unwavering follow-through</strong>.
+            </p>
+          </div>
+
+          <!-- Column 2: Guiding Values & Principles -->
+          <div class="about-pillars-box">
+            <h3 class="about-box-heading">Core Working Principles</h3>
+            <ul class="philosophy-list">
+              <li class="philosophy-item">
+                <div class="philosophy-title">
+                  <span class="philosophy-num">01.</span>
+                  <span>Clarity Over Complexity</span>
+                </div>
+                <p class="philosophy-desc">
+                  The best systems are intuitive and transparent. I strip away procedural bloat so teams and families can focus on what truly matters.
+                </p>
+              </li>
+
+              <li class="philosophy-item">
+                <div class="philosophy-title">
+                  <span class="philosophy-num">02.</span>
+                  <span>Empathetic Stewardship</span>
+                </div>
+                <p class="philosophy-desc">
+                  Anticipating unvoiced needs—whether accommodating varying mobility paces on a journey or pacing a lesson to a child's learning style.
+                </p>
+              </li>
+
+              <li class="philosophy-item">
+                <div class="philosophy-title">
+                  <span class="philosophy-num">03.</span>
+                  <span>End-to-End Ownership</span>
+                </div>
+                <p class="philosophy-desc">
+                  From initial blueprint to final execution and retrospective, I ensure every detail is accounted for with calm, dependable rigor.
+                </p>
+              </li>
+            </ul>
+
+            <div class="about-quote-box">
+              <blockquote class="quote-text">
+                "Simplicity in execution is the ultimate form of respect for other people's time, energy, and peace of mind."
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================
+         CORE FOCUS / SKILLS SECTION
+         ============================================== -->
+    <section class="section-spacing" id="focus">
+      <div class="container">
+        <div class="section-header-block">
+          <span class="section-eyebrow">Key Areas of Expertise</span>
+          <h2 class="section-title">Where Systematic Thinking Meets Practical Impact</h2>
+          <p class="section-subtitle">
+            Three dedicated domains where I apply structured methodologies, creative problem-solving, and thoughtful human care.
+          </p>
+        </div>
+
+        <div class="focus-grid">
+          <!-- Card 1: Operations -->
+          <article class="focus-card">
+            <div class="focus-icon-circle" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            </div>
+            <h3 class="focus-card-title" id="focus-title-1">Project Coordination & Operations</h3>
+            <p class="focus-card-desc" id="focus-desc-1">
+              Streamlining complex multi-stakeholder workflows, aligning cross-functional teams, and transforming high-level goals into executable, measurable milestones with zero operational friction.
+            </p>
+            <ul class="focus-facets-list">
+              <li class="focus-facet-item">Workflow Optimization & SOP Design</li>
+              <li class="focus-facet-item">Cross-Functional Stakeholder Alignment</li>
+              <li class="focus-facet-item">Timeline Management & Contingency Planning</li>
+              <li class="focus-facet-item">Vendor Relations & Budget Governance</li>
+            </ul>
+          </article>
+
+          <!-- Card 2: Travel -->
+          <article class="focus-card">
+            <div class="focus-icon-circle" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+            </div>
+            <h3 class="focus-card-title" id="focus-title-2">Family & Multi-Gen Travel Planning</h3>
+            <p class="focus-card-desc" id="focus-desc-2">
+              Curating bespoke, harmonious itineraries that unite grandparents, parents, and children. Meticulously balancing varied stamina, mobility requirements, and cultural immersion.
+            </p>
+            <ul class="focus-facets-list">
+              <li class="focus-facet-item">Age-Inclusive Pacing & Rest Synchronization</li>
+              <li class="focus-facet-item">Mobility, Transit & Medical Preparedness</li>
+              <li class="focus-facet-item">Bespoke Cultural & Culinary Exploration</li>
+              <li class="focus-facet-item">Real-Time Travel Concierge Coordination</li>
+            </ul>
+          </article>
+
+          <!-- Card 3: Education -->
+          <article class="focus-card">
+            <div class="focus-icon-circle" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            </div>
+            <h3 class="focus-card-title" id="focus-title-3">Primary Education & Logic Tutoring</h3>
+            <p class="focus-card-desc" id="focus-desc-3">
+              Fostering foundational mathematical intuition, deductive problem-solving, and joyous learning habits for primary school children through tangible puzzles and Socratic dialogue.
+            </p>
+            <ul class="focus-facets-list">
+              <li class="focus-facet-item">Concrete-to-Abstract Mathematical Reasoning</li>
+              <li class="focus-facet-item">Structured Logic Puzzles & Pattern Recognition</li>
+              <li class="focus-facet-item">Confidence Coaching & Growth Mindset</li>
+              <li class="focus-facet-item">Individualized Diagnostic Progressions</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================
+         HIGHLIGHTS & MILESTONES SECTION
+         ============================================== -->
+    <section class="section-spacing" id="highlights">
+      <div class="container">
+        <div class="section-header-block">
+          <span class="section-eyebrow">Track Record & Milestones</span>
+          <h2 class="section-title">Selected Career & Life Highlights</h2>
+          <p class="section-subtitle">
+            A curated timeline of delivered initiatives, notable achievements, and community contributions.
+          </p>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="highlights-controls" role="tablist" aria-label="Highlight Categories">
+          <button class="filter-tab is-active" data-filter="all" onclick="filterMilestones('all', this)">All Highlights</button>
+          <button class="filter-tab" data-filter="operations" onclick="filterMilestones('operations', this)">Operations & Projects</button>
+          <button class="filter-tab" data-filter="travel" onclick="filterMilestones('travel', this)">Family Travel</button>
+          <button class="filter-tab" data-filter="education" onclick="filterMilestones('education', this)">Education & Community</button>
+        </div>
+
+        <div class="timeline-grid" id="milestones-grid">
+          <!-- Item 1: Operations -->
+          <article class="milestone-card" data-category="operations">
+            <div class="milestone-meta">
+              <span>Operations & Advisory</span>
+              <span aria-hidden="true">·</span>
+              <span>2023 – Present</span>
+            </div>
+            <h3 class="milestone-title">Regional Operational Logistics & Workflow Optimization</h3>
+            <p class="milestone-desc">
+              Spearheaded program alignment and vendor orchestration for multi-stakeholder initiatives and business symposiums in Southeast Asia, achieving 100% on-time milestone delivery and reduced schedule turnaround times.
+            </p>
+            <div class="milestone-footer">
+              <span class="milestone-impact">Cross-Functional Sync · Zero Downtime</span>
+              <span>Petaling Jaya / KL</span>
+            </div>
+          </article>
+
+          <!-- Item 2: Travel -->
+          <article class="milestone-card" data-category="travel">
+            <div class="milestone-meta">
+              <span>Family Travel Planning</span>
+              <span aria-hidden="true">·</span>
+              <span>2022 – 2024</span>
+            </div>
+            <h3 class="milestone-title">Multi-Generational Expedition Blueprint (Asia & Europe)</h3>
+            <p class="milestone-desc">
+              Designed and led comprehensive family expeditions across Japan, Taiwan, and Switzerland for multi-branch family groups spanning ages 6 to 78, integrating accessibility transit, dietary care, and rich local cultural exchanges.
+            </p>
+            <div class="milestone-footer">
+              <span class="milestone-impact">5 Countries · 100% Family Harmony</span>
+              <span>Global Expeditions</span>
+            </div>
+          </article>
+
+          <!-- Item 3: Education -->
+          <article class="milestone-card" data-category="education">
+            <div class="milestone-meta">
+              <span>Primary Education & STEM</span>
+              <span aria-hidden="true">·</span>
+              <span>2020 – Present</span>
+            </div>
+            <h3 class="milestone-title">Foundational Logic & Problem-Solving Mentorship</h3>
+            <p class="milestone-desc">
+              Developed customized logic reasoning modules and mathematics coaching frameworks for primary students in Petaling Jaya, helping over 40 young learners turn math anxiety into confidence and curiosity.
+            </p>
+            <div class="milestone-footer">
+              <span class="milestone-impact">40+ Students Mentored · Joyful Mastery</span>
+              <span>Petaling Jaya</span>
+            </div>
+          </article>
+
+          <!-- Item 4: Community -->
+          <article class="milestone-card" data-category="operations">
+            <div class="milestone-meta">
+              <span>Community Contribution</span>
+              <span aria-hidden="true">·</span>
+              <span>2019 – 2022</span>
+            </div>
+            <h3 class="milestone-title">Grassroots Community Program Coordination</h3>
+            <p class="milestone-desc">
+              Volunteered and consulted on operational setups for local community programs and educational workshops, standardizing volunteer coordination pipelines and inventory tracking procedures.
+            </p>
+            <div class="milestone-footer">
+              <span class="milestone-impact">Community Impact · Process Standardization</span>
+              <span>Selangor</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================
+         CONTACT & INQUIRY SECTION
+         ============================================== -->
+    <section class="section-spacing" id="contact">
+      <div class="container">
+        <div class="contact-card-box">
+          <div class="contact-grid">
+            <!-- Left Info & Copy Email -->
+            <div class="contact-info">
+              <span class="section-eyebrow">Get in Touch</span>
+              <h2 class="contact-info-title">Let's discuss an operational challenge, family journey, or learning project.</h2>
+              <p class="contact-info-copy">
+                I am always glad to connect with fellow organizers, families planning complex travels, or parents seeking thoughtful tutoring for their children. Feel free to send an email or leave a note below.
+              </p>
+
+              <div class="contact-direct-strip">
+                <!-- Email -->
+                <div class="direct-item">
+                  <div class="direct-item-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  </div>
+                  <div>
+                    <div style="font-size:0.75rem; color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.05em;">Direct Email</div>
+                    <div class="email-copy-wrapper">
+                      <a href="mailto:penny.thampy@gmail.com" class="direct-link" id="contact-email-link">penny.thampy@gmail.com</a>
+                      <button class="btn-copy-email" onclick="copyEmailToClipboard()" aria-label="Copy email address to clipboard">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Copy</span>
+                      </button>
+                      <span class="copy-toast" id="copy-toast" aria-live="polite">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span>Copied!</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Location -->
+                <div class="direct-item">
+                  <div class="direct-item-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  </div>
+                  <div>
+                    <div style="font-size:0.75rem; color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.05em;">Based In</div>
+                    <div class="direct-link" id="contact-location-text">Petaling Jaya, Selangor, Malaysia</div>
+                  </div>
+                </div>
+
+                <!-- LinkedIn / Social -->
+                <div class="direct-item">
+                  <div class="direct-item-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                  </div>
+                  <div>
+                    <div style="font-size:0.75rem; color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.05em;">Professional Network</div>
+                    <a href="https://linkedin.com/in/pennythampy" target="_blank" rel="noopener noreferrer" class="direct-link" id="contact-linkedin-link">linkedin.com/in/pennythampy</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Interactive Inquiry Form -->
+            <form class="contact-form" onsubmit="handleContactSubmit(event)">
+              <div class="form-group">
+                <label class="form-label" for="form-name">Your Name</label>
+                <input class="form-input" type="text" id="form-name" required placeholder="e.g. Sarah Lee" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="form-email">Your Email Address</label>
+                <input class="form-input" type="email" id="form-email" required placeholder="you@example.com" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="form-topic">Area of Interest</label>
+                <select class="form-select" id="form-topic">
+                  <option value="Project Coordination & Operations">Project Coordination & Operations</option>
+                  <option value="Family Travel Planning">Family & Multi-Gen Travel Planning</option>
+                  <option value="Primary Logic Tutoring">Primary Education & Logic Tutoring</option>
+                  <option value="General Conversation">General Conversation / Advisory</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="form-message">Brief Note / Question</label>
+                <textarea class="form-textarea" id="form-message" required placeholder="Share a few details about what you have in mind..."></textarea>
+              </div>
+
+              <button type="submit" class="form-submit-btn">
+                <span>Send Message</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+
+              <div class="form-status-msg" id="form-status-msg">
+                ✓ Thank you! Your email client has been prepared, or note acknowledged. Looking forward to connecting!
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==============================================
+       FOOTER
+       ============================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <p class="footer-copy" id="footer-copy-text">
+          © 2026 Penny Thampy. Designed with thoughtful editorial intention in Petaling Jaya, Malaysia.
+        </p>
+
+        <ul class="footer-links">
+          <li><a href="#about" class="footer-link">About</a></li>
+          <li><a href="#focus" class="footer-link">Focus</a></li>
+          <li><a href="#highlights" class="footer-link">Highlights</a></li>
+          <li><a href="#contact" class="footer-link">Contact</a></li>
+          <li>
+            <a href="#top" class="back-to-top-btn" aria-label="Scroll back to top">
+              <span>Back to top</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==============================================
+       INTERACTIVE CUSTOMIZE & EXPORT DRAWER
+       Allows instant live customization of all data & download of single index.html
+       ============================================== -->
+  <button class="editor-trigger-btn" id="editor-trigger" onclick="toggleEditorDrawer()" aria-label="Customize details and export single-file HTML">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+    <span>Customize & Export</span>
+  </button>
+
+  <div class="editor-drawer-overlay" id="drawer-overlay" onclick="toggleEditorDrawer(false)"></div>
+
+  <aside class="editor-drawer" id="editor-drawer" aria-label="Personal Details Customizer">
+    <div class="drawer-header">
+      <h3 class="drawer-title">Personalize & Export</h3>
+      <button class="drawer-close-btn" onclick="toggleEditorDrawer(false)" aria-label="Close drawer">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-help-text">
+        Edit any details below to see the website update live. When ready, click <strong>Download index.html</strong> to get your standalone single file ready to open in any web browser!
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="edit-name">Full Name</label>
+        <input class="form-input" id="edit-name" value="Penny Thampy" oninput="updateLiveDetails()" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="edit-role">Role / Title</label>
+        <input class="form-input" id="edit-role" value="Operations Specialist / Creative Consultant" oninput="updateLiveDetails()" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="edit-location">Location</label>
+        <input class="form-input" id="edit-location" value="Petaling Jaya, Malaysia" oninput="updateLiveDetails()" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="edit-email">Email Address</label>
+        <input class="form-input" id="edit-email" value="penny.thampy@gmail.com" oninput="updateLiveDetails()" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="edit-linkedin">LinkedIn / Social URL</label>
+        <input class="form-input" id="edit-linkedin" value="https://linkedin.com/in/pennythampy" oninput="updateLiveDetails()" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="edit-bio">Short Bio / Value Proposition</label>
+        <textarea class="form-textarea" id="edit-bio" oninput="updateLiveDetails()">Bridging systematic operational rigor with a genuine human touch. Dedicated to seamless project execution, memorable multi-generational journeys, and empowering young minds through foundational logic.</textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="edit-avatar-url">Optional Profile Photo URL (or leave blank for monogram)</label>
+        <input class="form-input" id="edit-avatar-url" placeholder="https://example.com/your-photo.jpg" oninput="updateLiveDetails()" />
+      </div>
+    </div>
+
+    <div class="drawer-actions-footer">
+      <button class="btn-download-html" onclick="downloadCurrentHTML()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        <span>Download Standalone index.html</span>
+      </button>
+      <div class="drawer-secondary-actions">
+        <button class="btn-drawer-subtle" id="btn-copy-html" onclick="copyFullHTMLToClipboard()">Copy HTML Code</button>
+        <button class="btn-drawer-subtle" onclick="resetToDefaults()">Reset Defaults</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==============================================
+       CLIENT-SIDE JAVASCRIPT
+       ============================================== -->
+  <script>
+    // Mobile navigation toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+
+    if (mobileMenuBtn && mobileDrawer) {
+      mobileMenuBtn.addEventListener('click', function() {
+        const isOpen = mobileDrawer.classList.toggle('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      });
+    }
+
+    function closeMobileMenu() {
+      if (mobileDrawer) {
+        mobileDrawer.classList.remove('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    // Filter milestones
+    function filterMilestones(category, buttonElement) {
+      const tabs = document.querySelectorAll('.filter-tab');
+      tabs.forEach(tab => tab.classList.remove('is-active'));
+      if (buttonElement) {
+        buttonElement.classList.add('is-active');
+      }
+
+      const cards = document.querySelectorAll('.milestone-card');
+      cards.forEach(card => {
+        const itemCategory = card.getAttribute('data-category');
+        if (category === 'all' || itemCategory === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Copy Email to clipboard with visual feedback
+    function copyEmailToClipboard() {
+      const emailElem = document.getElementById('contact-email-link');
+      const emailText = emailElem ? emailElem.textContent.trim() : 'penny.thampy@gmail.com';
+      
+      navigator.clipboard.writeText(emailText).then(() => {
+        const toast = document.getElementById('copy-toast');
+        if (toast) {
+          toast.classList.add('is-visible');
+          setTimeout(() => {
+            toast.classList.remove('is-visible');
+          }, 2400);
+        }
+      }).catch(err => {
+        console.error('Failed to copy email:', err);
+      });
+    }
+
+    // Contact Form submission handler
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('form-name').value.trim();
+      const email = document.getElementById('form-email').value.trim();
+      const topic = document.getElementById('form-topic').value;
+      const message = document.getElementById('form-message').value.trim();
+
+      const recipient = document.getElementById('edit-email')?.value.trim() || 'penny.thampy@gmail.com';
+      const subject = encodeURIComponent(`[Inquiry via Website] ${topic} - from ${name}`);
+      const body = encodeURIComponent(`Hi Penny,\n\nName: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${message}\n`);
+      
+      const statusMsg = document.getElementById('form-status-msg');
+      if (statusMsg) {
+        statusMsg.classList.add('is-visible');
+        setTimeout(() => {
+          statusMsg.classList.remove('is-visible');
+        }, 5000);
+      }
+
+      // Open email client
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    }
+
+    // Customizer Drawer logic
+    function toggleEditorDrawer(forceState) {
+      const drawer = document.getElementById('editor-drawer');
+      const overlay = document.getElementById('drawer-overlay');
+      const shouldOpen = forceState !== undefined ? forceState : !drawer.classList.contains('is-open');
+
+      if (shouldOpen) {
+        drawer.classList.add('is-open');
+        overlay.classList.add('is-open');
+      } else {
+        drawer.classList.remove('is-open');
+        overlay.classList.remove('is-open');
+      }
+    }
+
+    // Live update of DOM from drawer inputs
+    function updateLiveDetails() {
+      const name = document.getElementById('edit-name').value.trim() || 'Penny Thampy';
+      const role = document.getElementById('edit-role').value.trim() || 'Operations Specialist';
+      const location = document.getElementById('edit-location').value.trim() || 'Petaling Jaya, Malaysia';
+      const email = document.getElementById('edit-email').value.trim() || 'penny.thampy@gmail.com';
+      const linkedin = document.getElementById('edit-linkedin').value.trim() || 'https://linkedin.com/in/pennythampy';
+      const bio = document.getElementById('edit-bio').value.trim();
+      const avatarUrl = document.getElementById('edit-avatar-url').value.trim();
+
+      // Compute initials
+      const initials = name.split(' ').filter(Boolean).map(n => n[0].toUpperCase()).slice(0, 2).join('') || 'PT';
+
+      // Navigation
+      const navMonogram = document.getElementById('nav-monogram');
+      if (navMonogram) navMonogram.textContent = initials;
+      const navName = document.getElementById('nav-name');
+      if (navName) navName.textContent = name;
+
+      // Hero
+      const heroRole = document.getElementById('hero-kicker-role');
+      if (heroRole) heroRole.textContent = role.split('/')[0].trim();
+      const heroBio = document.getElementById('hero-bio');
+      if (heroBio) heroBio.textContent = bio;
+      const heroLoc = document.getElementById('hero-location-text');
+      if (heroLoc) heroLoc.textContent = `📍 ${location}`;
+
+      // Visual profile card
+      const profileName = document.getElementById('profile-name');
+      if (profileName) profileName.textContent = name;
+      const profileRole = document.getElementById('profile-role');
+      if (profileRole) profileRole.textContent = role;
+      const profileLoc = document.getElementById('profile-location');
+      if (profileLoc) profileLoc.textContent = location;
+
+      // Avatar
+      const avatarContainer = document.getElementById('avatar-container');
+      if (avatarContainer) {
+        if (avatarUrl) {
+          avatarContainer.innerHTML = `<img src="${avatarUrl}" alt="${name}" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'avatar-placeholder\\'>${initials}</div>';"/>`;
+        } else {
+          avatarContainer.innerHTML = `<div class="avatar-placeholder">${initials}</div>`;
+        }
+      }
+
+      // Contact info
+      const contactEmailLink = document.getElementById('contact-email-link');
+      if (contactEmailLink) {
+        contactEmailLink.textContent = email;
+        contactEmailLink.href = `mailto:${email}`;
+      }
+
+      const contactLoc = document.getElementById('contact-location-text');
+      if (contactLoc) contactLoc.textContent = location;
+
+      const contactLinkedIn = document.getElementById('contact-linkedin-link');
+      if (contactLinkedIn) {
+        contactLinkedIn.href = linkedin;
+        contactLinkedIn.textContent = linkedin.replace(/^https?:\/\/(www\.)?/, '');
+      }
+
+      // Footer
+      const footerCopy = document.getElementById('footer-copy-text');
+      if (footerCopy) {
+        footerCopy.textContent = `© 2026 ${name}. Designed with thoughtful editorial intention in ${location}.`;
+      }
+
+      // Page Title
+      document.title = `${name} | ${role}`;
+    }
+
+    // Reset details to defaults
+    function resetToDefaults() {
+      document.getElementById('edit-name').value = 'Penny Thampy';
+      document.getElementById('edit-role').value = 'Operations Specialist / Creative Consultant';
+      document.getElementById('edit-location').value = 'Petaling Jaya, Malaysia';
+      document.getElementById('edit-email').value = 'penny.thampy@gmail.com';
+      document.getElementById('edit-linkedin').value = 'https://linkedin.com/in/pennythampy';
+      document.getElementById('edit-bio').value = 'Bridging systematic operational rigor with a genuine human touch. Dedicated to seamless project execution, memorable multi-generational journeys, and empowering young minds through foundational logic.';
+      document.getElementById('edit-avatar-url').value = '';
+      updateLiveDetails();
+    }
+
+    // Download standalone index.html
+    function downloadCurrentHTML() {
+      // Clone the entire document
+      const clonedDoc = document.documentElement.cloneNode(true);
+
+      // Clean up drawer open state in export
+      const drawer = clonedDoc.querySelector('#editor-drawer');
+      if (drawer) drawer.classList.remove('is-open');
+      const overlay = clonedDoc.querySelector('#drawer-overlay');
+      if (overlay) overlay.classList.remove('is-open');
+
+      const fullHtml = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Copy full HTML to clipboard
+    function copyFullHTMLToClipboard() {
+      const clonedDoc = document.documentElement.cloneNode(true);
+      const drawer = clonedDoc.querySelector('#editor-drawer');
+      if (drawer) drawer.classList.remove('is-open');
+      const overlay = clonedDoc.querySelector('#drawer-overlay');
+      if (overlay) overlay.classList.remove('is-open');
+
+      const fullHtml = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+      navigator.clipboard.writeText(fullHtml).then(() => {
+        const btn = document.getElementById('btn-copy-html');
+        if (btn) {
+          const originalText = btn.textContent;
+          btn.textContent = '✓ Copied!';
+          setTimeout(() => {
+            btn.textContent = originalText;
+          }, 2000);
+        }
+      }).catch(err => {
+        console.error('Copy failed:', err);
+      });
+    }
+  </script>
+</body>
+</html>
