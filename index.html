@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Penny Thampy | Operations Specialist & Creative Consultant</title>
-  <meta name="description" content="Personal website of Penny Thampy, Operations Specialist & Creative Consultant based in Petaling Jaya, Malaysia, focusing on project coordination, family travel planning, and education." />
-  <meta property="og:title" content="Penny Thampy | Operations Specialist & Creative Consultant" />
-  <meta property="og:description" content="Personal website of Penny Thampy, Operations Specialist & Creative Consultant based in Petaling Jaya, Malaysia." />
+  <title>Double E Desserts &amp; Cakes | Baker · Petaling Jaya, Malaysia</title>
+  <meta name="description" content="Double E Desserts & Cakes — Baker in Petaling Jaya, Malaysia producing high-quality cakes and desserts with creative, beautiful designs and 100% non-artificial ingredients." />
+  <meta property="og:title" content="Double E Desserts &amp; Cakes | Baker · Petaling Jaya, Malaysia" />
+  <meta property="og:description" content="Handcrafted cakes and desserts in Petaling Jaya, Malaysia—creative designs made exclusively with non-artificial ingredients." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -640,11 +640,11 @@
     }
 
     /* --------------------------------------------------
-       CORE FOCUS / SKILLS SECTION (3-Column Grid)
+       CORE FOCUS / SKILLS SECTION (2x2 Balanced Grid for 4 Core Areas)
        -------------------------------------------------- */
     .focus-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 1.75rem;
     }
 
@@ -760,8 +760,472 @@
 
     .timeline-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 1.75rem;
+    }
+
+    .milestone-card.is-featured {
+      grid-column: 1 / -1;
+      padding: 2.25rem;
+    }
+
+    .featured-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .featured-header-copy {
+      max-width: 40rem;
+    }
+
+    .featured-header-copy .milestone-desc {
+      margin-bottom: 0;
+    }
+
+    .btn-upload-cake {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-muted);
+      border: 1px solid var(--color-border-strong);
+      color: var(--color-text-primary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-upload-cake:hover {
+      background: var(--color-surface-hover);
+      border-color: var(--color-text-secondary);
+      transform: translateY(-1px);
+    }
+
+    .cake-gallery-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .gallery-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      background: var(--color-surface-muted);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      flex-wrap: wrap;
+    }
+
+    .gallery-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .gallery-tab-btn:hover {
+      color: var(--color-text-primary);
+    }
+
+    .gallery-tab-btn.is-active {
+      background: var(--color-surface);
+      color: var(--color-text-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gallery-tab-count {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gallery-tab-btn.is-active .gallery-tab-count {
+      color: var(--color-highlight);
+    }
+
+    .gallery-upload-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .upload-category-select {
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-surface);
+      color: var(--color-text-primary);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .cake-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cake-photo-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .cake-photo-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-border-strong);
+    }
+
+    .cake-photo-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      text-align: left;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cake-photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--color-surface-muted);
+      position: relative;
+    }
+
+    .cake-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cake-photo-card:hover .cake-photo-frame img {
+      transform: scale(1.04);
+    }
+
+    .cake-photo-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 1rem;
+      text-align: center;
+      color: var(--color-highlight);
+      background: linear-gradient(135deg, #FAF7F2, #EFE8DC);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+    }
+
+    .cake-photo-caption {
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .cake-photo-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .cake-photo-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cake-photo-meta-text {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cake-category-select {
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--color-border);
+      background: var(--color-canvas);
+      color: var(--color-text-secondary);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .cake-category-select:hover,
+    .cake-category-select:focus {
+      border-color: var(--color-accent);
+      color: var(--color-text-primary);
+      background: var(--color-surface);
+      outline: none;
+    }
+
+    .cake-photo-remove-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: var(--radius-full);
+      background: rgba(15, 23, 42, 0.72);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      opacity: 0;
+      transition: opacity var(--transition-fast), background var(--transition-fast);
+      z-index: 2;
+    }
+
+    .cake-photo-card:hover .cake-photo-remove-btn,
+    .cake-photo-remove-btn:focus-visible {
+      opacity: 1;
+    }
+
+    .cake-photo-remove-btn:hover {
+      background: #991B1B;
+    }
+
+    /* Fullscreen Cake Lightbox */
+    .cake-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .cake-lightbox.is-open {
+      display: flex;
+    }
+
+    .cake-lightbox-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .cake-lightbox-close {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      z-index: 5;
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: var(--radius-full);
+      background: rgba(15, 23, 42, 0.78);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: background var(--transition-fast);
+    }
+
+    .cake-lightbox-close:hover {
+      background: #000000;
+    }
+
+    .cake-lightbox-stage {
+      position: relative;
+      background: #1C1917;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 68vh;
+      overflow: hidden;
+    }
+
+    .cake-lightbox-stage img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .cake-lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--radius-full);
+      background: rgba(15, 23, 42, 0.72);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition-fast);
+    }
+
+    .cake-lightbox-nav:hover {
+      background: #000000;
+    }
+
+    .cake-lightbox-prev {
+      left: 0.85rem;
+    }
+
+    .cake-lightbox-next {
+      right: 0.85rem;
+    }
+
+    .cake-lightbox-bar {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .cake-lightbox-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .cake-lightbox-meta {
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Drawer Cake Gallery Manager */
+    .drawer-divider {
+      border: none;
+      border-top: 1px solid var(--color-border);
+      margin: 0.35rem 0;
+    }
+
+    .drawer-cake-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .drawer-cake-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--color-canvas);
+    }
+
+    .drawer-cake-thumb {
+      width: 48px;
+      height: 36px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--color-surface-muted);
+    }
+
+    .drawer-cake-input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      font-size: 0.8125rem;
+      font-family: inherit;
+      color: var(--color-text-primary);
+    }
+
+    .drawer-cake-select {
+      padding: 0.4rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--color-text-secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .drawer-cake-del {
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 6px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .drawer-cake-del:hover {
+      color: #B91C1C;
+      border-color: #FCA5A5;
     }
 
     .milestone-card {
@@ -1252,6 +1716,9 @@
         grid-template-columns: 1fr;
         gap: 1.5rem;
       }
+      .cake-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
       .contact-grid {
         grid-template-columns: 1fr;
         gap: 2.5rem;
@@ -1259,6 +1726,12 @@
     }
 
     @media (max-width: 768px) {
+      .cake-gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .milestone-card.is-featured {
+        padding: 1.5rem;
+      }
       .nav-links, .nav-actions .btn-header-cta {
         display: none;
       }
@@ -1290,9 +1763,9 @@
     <div class="container">
       <div class="nav-inner">
         <!-- Zone 1: Brand / Monogram -->
-        <a href="#top" class="brand-link" aria-label="Penny Thampy Home">
-          <span class="brand-monogram" id="nav-monogram">PT</span>
-          <span id="nav-name">Penny Thampy</span>
+        <a href="#top" class="brand-link" aria-label="Double E Desserts &amp; Cakes Home">
+          <span class="brand-monogram" id="nav-monogram">EE</span>
+          <span id="nav-name">Double E Desserts &amp; Cakes</span>
         </a>
 
         <!-- Zone 2: Navigation Links -->
@@ -1339,17 +1812,15 @@
           <!-- Left: Value Proposition & Intro -->
           <div class="hero-content">
             <div class="hero-kicker-strip">
-              <span id="hero-kicker-role">Operations Specialist</span>
-              <span>·</span>
-              <span>Creative Consultant</span>
+              <span id="hero-kicker-role">Baker · Petaling Jaya, Malaysia</span>
             </div>
 
             <h1 class="hero-headline" id="hero-headline">
-              Orchestrating precision in operations, thoughtful journeys, and foundational learning.
+              High-quality cakes &amp; desserts crafted with creative design and pure, non-artificial ingredients.
             </h1>
 
             <p class="hero-bio" id="hero-bio">
-              Bridging systematic operational rigor with a genuine human touch. Dedicated to seamless project execution, memorable multi-generational journeys, and empowering young minds through foundational logic.
+              Based in Petaling Jaya, Malaysia, Double E Desserts &amp; Cakes is dedicated to producing high-quality handcrafted cakes and desserts—pairing creative, beautiful cake designs with all non-artificial materials for every celebration.
             </p>
 
             <div class="hero-cta-group">
@@ -1357,15 +1828,15 @@
                 <span>Get in Touch</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
-              <a href="#about" class="btn-secondary">
-                <span>Explore Background</span>
+              <a href="#highlights" class="btn-secondary">
+                <span>Browse Gallery</span>
               </a>
             </div>
 
             <div class="hero-meta-row">
-              <span id="hero-location-text">📍 Petaling Jaya, Malaysia</span>
+              <span id="hero-location-text">Petaling Jaya, Malaysia</span>
               <span class="hero-meta-sep" aria-hidden="true">·</span>
-              <span>Open to Select Advisory & Consulting</span>
+              <span>All Non-Artificial Ingredients</span>
             </div>
           </div>
 
@@ -1374,7 +1845,7 @@
             <div class="avatar-wrapper">
               <div class="avatar-frame">
                 <div class="avatar-inner" id="avatar-container">
-                  <div class="avatar-placeholder" id="avatar-monogram-display">PT</div>
+                  <div class="avatar-placeholder" id="avatar-monogram-display">EE</div>
                 </div>
               </div>
             </div>
@@ -1384,21 +1855,21 @@
               <span id="profile-location">Petaling Jaya, Malaysia</span>
             </div>
 
-            <h2 class="hero-visual-name" id="profile-name">Penny Thampy</h2>
-            <p class="hero-visual-role" id="profile-role">Operations · Travel Strategy · Education</p>
+            <h2 class="hero-visual-name" id="profile-name">Double E Desserts &amp; Cakes</h2>
+            <p class="hero-visual-role" id="profile-role">Baker</p>
 
             <div class="hero-stats-row">
               <div class="hero-stat-item">
-                <span class="hero-stat-num">12+</span>
-                <span class="hero-stat-lbl">Years Exp.</span>
-              </div>
-              <div class="hero-stat-item">
-                <span class="hero-stat-num">50+</span>
-                <span class="hero-stat-lbl">Projects</span>
-              </div>
-              <div class="hero-stat-item">
                 <span class="hero-stat-num">100%</span>
-                <span class="hero-stat-lbl">Commitment</span>
+                <span class="hero-stat-lbl">Non-Artificial</span>
+              </div>
+              <div class="hero-stat-item">
+                <span class="hero-stat-num">Custom</span>
+                <span class="hero-stat-lbl">Cakes &amp; Desserts</span>
+              </div>
+              <div class="hero-stat-item">
+                <span class="hero-stat-num">PJ, MY</span>
+                <span class="hero-stat-lbl">Home Bakery</span>
               </div>
             </div>
           </div>
@@ -1407,15 +1878,15 @@
     </section>
 
     <!-- ==============================================
-         ABOUT ME SECTION
+         ABOUT SECTION
          ============================================== -->
     <section class="section-spacing" id="about">
       <div class="container">
         <div class="section-header-block">
-          <span class="section-eyebrow">Perspective & Philosophy</span>
-          <h2 class="section-title">A Dual Perspective: Systematic Rigor Meets Empathetic Care</h2>
+          <span class="section-eyebrow">Our Craft &amp; Standards</span>
+          <h2 class="section-title">Honest Ingredients, Thoughtful Artistry, Memorable Taste</h2>
           <p class="section-subtitle">
-            Great operations are not just about spreadsheets and deadlines—they are about creating calm, dependable clarity so people can thrive.
+            Every creation at Double E Desserts &amp; Cakes is freshly baked to order in Petaling Jaya with clean ingredients and meticulous attention to detail.
           </p>
         </div>
 
@@ -1423,54 +1894,54 @@
           <!-- Column 1: Narrative -->
           <div class="about-narrative">
             <p>
-              My professional journey thrives at the intersection of <strong>structured coordination and deep human empathy</strong>. Over the past twelve years, I have shaped operational frameworks, coordinated multi-stakeholder initiatives across Southeast Asia, and harmonized complex moving parts into smooth, stress-free realities.
+              At <strong>Double E Desserts &amp; Cakes</strong>, baking is a commitment to craftsmanship and care. Based in Petaling Jaya, Malaysia, our focus is simple: <strong>produce high-quality cakes and desserts</strong> that taste as extraordinary as they look.
             </p>
             <p>
-              Alongside operational leadership, my life centers on two deeply rewarding callings: <strong>multi-generational travel design</strong> and <strong>foundational logic education</strong>. Planning expeditions across diverse age brackets taught me how to balance senior comfort with youthful adventure. Tutoring young minds in mathematics and deductive logic showed me how to demystify complexity through patience and clear mental models.
+              Every celebration deserves a centerpiece with personality. That is why we continuously evolve our craft to deliver <strong>creative and beautiful cake designs</strong>—from delicate floral buttercream finishes to rich, sculptural chocolate creations.
             </p>
             <p>
-              Whether organizing cross-border project logistics, curating a three-generation heritage tour, or helping a student build confident problem-solving habits, my approach remains constant: <strong>listening deeply, designing with intention, and executing with unwavering follow-through</strong>.
+              Above all, we believe great flavor should never rely on shortcuts. Every recipe is prepared <strong>using all non-artificial materials</strong>, honoring real butter, pure cocoa, fresh fruits, and wholesome pantry staples you can trust for your family and guests.
             </p>
           </div>
 
           <!-- Column 2: Guiding Values & Principles -->
           <div class="about-pillars-box">
-            <h3 class="about-box-heading">Core Working Principles</h3>
+            <h3 class="about-box-heading">What Guides Every Bake</h3>
             <ul class="philosophy-list">
               <li class="philosophy-item">
                 <div class="philosophy-title">
                   <span class="philosophy-num">01.</span>
-                  <span>Clarity Over Complexity</span>
+                  <span>Uncompromising Quality</span>
                 </div>
                 <p class="philosophy-desc">
-                  The best systems are intuitive and transparent. I strip away procedural bloat so teams and families can focus on what truly matters.
+                  Small-batch preparation and careful temperature control ensure every cake and dessert has refined texture and balanced sweetness.
                 </p>
               </li>
 
               <li class="philosophy-item">
                 <div class="philosophy-title">
                   <span class="philosophy-num">02.</span>
-                  <span>Empathetic Stewardship</span>
+                  <span>Creative &amp; Beautiful Design</span>
                 </div>
                 <p class="philosophy-desc">
-                  Anticipating unvoiced needs—whether accommodating varying mobility paces on a journey or pacing a lesson to a child's learning style.
+                  Continually exploring fresh decorating techniques and artistic details so every cake feels bespoke and memorable.
                 </p>
               </li>
 
               <li class="philosophy-item">
                 <div class="philosophy-title">
                   <span class="philosophy-num">03.</span>
-                  <span>End-to-End Ownership</span>
+                  <span>All Non-Artificial Material</span>
                 </div>
                 <p class="philosophy-desc">
-                  From initial blueprint to final execution and retrospective, I ensure every detail is accounted for with calm, dependable rigor.
+                  Baked strictly with pure, non-artificial ingredients—free from synthetic shortcuts so natural flavor always shines through.
                 </p>
               </li>
             </ul>
 
             <div class="about-quote-box">
               <blockquote class="quote-text">
-                "Simplicity in execution is the ultimate form of respect for other people's time, energy, and peace of mind."
+                "True baking excellence starts with pure, non-artificial ingredients and finishes with creative, heartfelt cake design."
               </blockquote>
             </div>
           </div>
@@ -1479,67 +1950,48 @@
     </section>
 
     <!-- ==============================================
-         CORE FOCUS / SKILLS SECTION
+         CORE FOCUS / SPECIALTIES SECTION
          ============================================== -->
     <section class="section-spacing" id="focus">
       <div class="container">
         <div class="section-header-block">
           <span class="section-eyebrow">Key Areas of Expertise</span>
-          <h2 class="section-title">Where Systematic Thinking Meets Practical Impact</h2>
+          <h2 class="section-title">Two Signature Specialties</h2>
           <p class="section-subtitle">
-            Three dedicated domains where I apply structured methodologies, creative problem-solving, and thoughtful human care.
+            Dedicated craft centered on handcrafted cakes and artisanal desserts made fresh in Petaling Jaya.
           </p>
         </div>
 
         <div class="focus-grid">
-          <!-- Card 1: Operations -->
+          <!-- Card 1: Cakes -->
           <article class="focus-card">
             <div class="focus-icon-circle" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path><path d="M2 21h20"></path><path d="M7 8v3"></path><path d="M12 8v3"></path><path d="M17 8v3"></path><path d="M7 4h.01"></path><path d="M12 4h.01"></path><path d="M17 4h.01"></path></svg>
             </div>
-            <h3 class="focus-card-title" id="focus-title-1">Project Coordination & Operations</h3>
+            <h3 class="focus-card-title" id="focus-title-1">Cakes</h3>
             <p class="focus-card-desc" id="focus-desc-1">
-              Streamlining complex multi-stakeholder workflows, aligning cross-functional teams, and transforming high-level goals into executable, measurable milestones with zero operational friction.
+              Bespoke celebration cakes and signature layer cakes crafted from scratch—combining delicate crumb, balanced natural flavors, and creative, beautiful designs for birthdays, gatherings, and milestones.
             </p>
             <ul class="focus-facets-list">
-              <li class="focus-facet-item">Workflow Optimization & SOP Design</li>
-              <li class="focus-facet-item">Cross-Functional Stakeholder Alignment</li>
-              <li class="focus-facet-item">Timeline Management & Contingency Planning</li>
-              <li class="focus-facet-item">Vendor Relations & Budget Governance</li>
+              <li class="focus-facet-item">Creative &amp; Beautiful Cake Design</li>
+              <li class="focus-facet-item">High-Quality Scratch-Baked Layers</li>
+              <li class="focus-facet-item">100% Non-Artificial Ingredients</li>
             </ul>
           </article>
 
-          <!-- Card 2: Travel -->
+          <!-- Card 2: Desserts -->
           <article class="focus-card">
             <div class="focus-icon-circle" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v2h8V6a4 4 0 0 0-4-4z"></path><path d="M6 8h12l-1.5 12a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8L6 8z"></path><path d="M9 12v6"></path><path d="M15 12v6"></path></svg>
             </div>
-            <h3 class="focus-card-title" id="focus-title-2">Family & Multi-Gen Travel Planning</h3>
+            <h3 class="focus-card-title" id="focus-title-2">Desserts</h3>
             <p class="focus-card-desc" id="focus-desc-2">
-              Curating bespoke, harmonious itineraries that unite grandparents, parents, and children. Meticulously balancing varied stamina, mobility requirements, and cultural immersion.
+              Artisanal small-batch desserts, creamy burnt cheesecakes, cupcakes, and muffins baked fresh to order—prepared with wholesome, non-artificial ingredients for effortless gifting and everyday indulgence.
             </p>
             <ul class="focus-facets-list">
-              <li class="focus-facet-item">Age-Inclusive Pacing & Rest Synchronization</li>
-              <li class="focus-facet-item">Mobility, Transit & Medical Preparedness</li>
-              <li class="focus-facet-item">Bespoke Cultural & Culinary Exploration</li>
-              <li class="focus-facet-item">Real-Time Travel Concierge Coordination</li>
-            </ul>
-          </article>
-
-          <!-- Card 3: Education -->
-          <article class="focus-card">
-            <div class="focus-icon-circle" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-            </div>
-            <h3 class="focus-card-title" id="focus-title-3">Primary Education & Logic Tutoring</h3>
-            <p class="focus-card-desc" id="focus-desc-3">
-              Fostering foundational mathematical intuition, deductive problem-solving, and joyous learning habits for primary school children through tangible puzzles and Socratic dialogue.
-            </p>
-            <ul class="focus-facets-list">
-              <li class="focus-facet-item">Concrete-to-Abstract Mathematical Reasoning</li>
-              <li class="focus-facet-item">Structured Logic Puzzles & Pattern Recognition</li>
-              <li class="focus-facet-item">Confidence Coaching & Growth Mindset</li>
-              <li class="focus-facet-item">Individualized Diagnostic Progressions</li>
+              <li class="focus-facet-item">Small-Batch Artisanal Desserts</li>
+              <li class="focus-facet-item">Freshly Made to Order in Petaling Jaya</li>
+              <li class="focus-facet-item">Zero Artificial Additives or Shortcuts</li>
             </ul>
           </article>
         </div>
@@ -1552,87 +2004,205 @@
     <section class="section-spacing" id="highlights">
       <div class="container">
         <div class="section-header-block">
-          <span class="section-eyebrow">Track Record & Milestones</span>
-          <h2 class="section-title">Selected Career & Life Highlights</h2>
+          <span class="section-eyebrow">Bakery Highlights &amp; Showcase</span>
+          <h2 class="section-title">Craft Highlights &amp; Pre-Order Gallery</h2>
           <p class="section-subtitle">
-            A curated timeline of delivered initiatives, notable achievements, and community contributions.
+            Explore our cakes and desserts by category and see the standards behind every creation from Double E Desserts &amp; Cakes.
           </p>
         </div>
 
         <!-- Filter tabs -->
         <div class="highlights-controls" role="tablist" aria-label="Highlight Categories">
           <button class="filter-tab is-active" data-filter="all" onclick="filterMilestones('all', this)">All Highlights</button>
-          <button class="filter-tab" data-filter="operations" onclick="filterMilestones('operations', this)">Operations & Projects</button>
-          <button class="filter-tab" data-filter="travel" onclick="filterMilestones('travel', this)">Family Travel</button>
-          <button class="filter-tab" data-filter="education" onclick="filterMilestones('education', this)">Education & Community</button>
+          <button class="filter-tab" data-filter="quality" onclick="filterMilestones('quality', this)">Gallery &amp; Quality</button>
+          <button class="filter-tab" data-filter="craft" onclick="filterMilestones('craft', this)">Design &amp; Ingredients</button>
         </div>
 
         <div class="timeline-grid" id="milestones-grid">
-          <!-- Item 1: Operations -->
-          <article class="milestone-card" data-category="operations">
-            <div class="milestone-meta">
-              <span>Operations & Advisory</span>
-              <span aria-hidden="true">·</span>
-              <span>2023 – Present</span>
+          <!-- Featured Pre-Order Cakes & Desserts Photo Gallery -->
+          <article class="milestone-card is-featured" data-category="quality">
+            <div class="featured-header-row">
+              <div class="featured-header-copy">
+                <div class="milestone-meta">
+                  <span>Double E Desserts &amp; Cakes</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Pre-Order Showcase</span>
+                </div>
+                <h3 class="milestone-title">Pre-Order Cakes &amp; Desserts</h3>
+                <p class="milestone-desc">
+                  Freshly baked from scratch using all non-artificial ingredients for birthdays, family celebrations, and thoughtful gifts. Browse by category below, click any photo to view closer, or upload your own bakes.
+                </p>
+              </div>
+              <div class="gallery-upload-controls">
+                <select id="upload-cake-category" class="upload-category-select" aria-label="Category for newly uploaded photos">
+                  <option value="Cakes">Upload as: Cakes</option>
+                  <option value="Cupcake &amp; Muffin">Upload as: Cupcake &amp; Muffin</option>
+                  <option value="Desserts">Upload as: Desserts</option>
+                </select>
+                <label class="btn-upload-cake" for="cake-photo-upload">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                  <span>Add Photos</span>
+                </label>
+                <input type="file" id="cake-photo-upload" accept="image/*" multiple style="display:none;" onchange="handleCakePhotoUpload(event)" />
+              </div>
             </div>
-            <h3 class="milestone-title">Regional Operational Logistics & Workflow Optimization</h3>
-            <p class="milestone-desc">
-              Spearheaded program alignment and vendor orchestration for multi-stakeholder initiatives and business symposiums in Southeast Asia, achieving 100% on-time milestone delivery and reduced schedule turnaround times.
-            </p>
+
+            <!-- Tabbed Gallery Filter -->
+            <div class="cake-gallery-toolbar">
+              <div class="gallery-tabs" id="cake-gallery-tabs" role="tablist" aria-label="Filter baked goods by category">
+                <button type="button" role="tab" aria-selected="true" class="gallery-tab-btn is-active" data-gallery-filter="All" onclick="setCakeGalleryFilter('All')">
+                  <span>All</span>
+                  <span class="gallery-tab-count" data-count-for="All">4</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="gallery-tab-btn" data-gallery-filter="Cakes" onclick="setCakeGalleryFilter('Cakes')">
+                  <span>Cakes</span>
+                  <span class="gallery-tab-count" data-count-for="Cakes">2</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="gallery-tab-btn" data-gallery-filter="Cupcake &amp; Muffin" onclick="setCakeGalleryFilter('Cupcake &amp; Muffin')">
+                  <span>Cupcake &amp; Muffin</span>
+                  <span class="gallery-tab-count" data-count-for="Cupcake &amp; Muffin">1</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="gallery-tab-btn" data-gallery-filter="Desserts" onclick="setCakeGalleryFilter('Desserts')">
+                  <span>Desserts</span>
+                  <span class="gallery-tab-count" data-count-for="Desserts">1</span>
+                </button>
+              </div>
+              <span class="cake-photo-meta-text" id="gallery-filter-summary">Showing all 4 items</span>
+            </div>
+
+            <div class="cake-gallery-grid" id="cake-gallery-grid" aria-label="Pre-order cakes, cookies, and desserts gallery">
+              <div class="cake-photo-card" data-default-cake-id="cake-floral" data-default-title="Floral Buttercream Celebration Cake" data-default-category="Cakes" data-default-note="Custom floral piping · Fresh berries">
+                <button type="button" class="cake-photo-remove-btn" onclick="removeCakePhotoById('cake-floral')" aria-label="Remove Floral Buttercream Celebration Cake" title="Remove photo">✕</button>
+                <button type="button" class="cake-photo-trigger" onclick="openCakeLightboxById('cake-floral')" aria-label="View Floral Buttercream Celebration Cake larger">
+                  <div class="cake-photo-frame">
+                    <img data-cake-id="cake-floral" src="/src/assets/images/cake_floral_buttercream_1795094208198.jpg" alt="Floral Buttercream Celebration Cake" referrerpolicy="no-referrer" />
+                  </div>
+                </button>
+                <div class="cake-photo-caption">
+                  <div class="cake-photo-info">
+                    <span class="cake-photo-title">Floral Buttercream Celebration Cake</span>
+                    <span class="cake-photo-meta-text">Cakes · Custom floral piping</span>
+                  </div>
+                  <select class="cake-category-select" aria-label="Category for Floral Buttercream Celebration Cake" onchange="updateCakePhotoCategory('cake-floral', this.value)">
+                    <option value="Cakes" selected>Cakes</option>
+                    <option value="Cupcake &amp; Muffin">Cupcake &amp; Muffin</option>
+                    <option value="Desserts">Desserts</option>
+                  </select>
+                </div>
+              </div>
+              <div class="cake-photo-card" data-default-cake-id="cake-cheesecake" data-default-title="Artisanal Basque Burnt Cheesecake" data-default-category="Desserts" data-default-note="Creamy center · Seasonal berries">
+                <button type="button" class="cake-photo-remove-btn" onclick="removeCakePhotoById('cake-cheesecake')" aria-label="Remove Artisanal Basque Burnt Cheesecake" title="Remove photo">✕</button>
+                <button type="button" class="cake-photo-trigger" onclick="openCakeLightboxById('cake-cheesecake')" aria-label="View Artisanal Basque Burnt Cheesecake larger">
+                  <div class="cake-photo-frame">
+                    <img data-cake-id="cake-cheesecake" src="/src/assets/images/cake_berry_cheesecake_1795094209446.jpg" alt="Artisanal Basque Burnt Cheesecake" referrerpolicy="no-referrer" />
+                  </div>
+                </button>
+                <div class="cake-photo-caption">
+                  <div class="cake-photo-info">
+                    <span class="cake-photo-title">Artisanal Basque Burnt Cheesecake</span>
+                    <span class="cake-photo-meta-text">Desserts · Creamy center</span>
+                  </div>
+                  <select class="cake-category-select" aria-label="Category for Artisanal Basque Burnt Cheesecake" onchange="updateCakePhotoCategory('cake-cheesecake', this.value)">
+                    <option value="Cakes">Cakes</option>
+                    <option value="Cupcake &amp; Muffin">Cupcake &amp; Muffin</option>
+                    <option value="Desserts" selected>Desserts</option>
+                  </select>
+                </div>
+              </div>
+              <div class="cake-photo-card" data-default-cake-id="cake-chocolate" data-default-title="Dark Chocolate Ganache Cake" data-default-category="Cakes" data-default-note="Rich cocoa drip · Roasted hazelnuts">
+                <button type="button" class="cake-photo-remove-btn" onclick="removeCakePhotoById('cake-chocolate')" aria-label="Remove Dark Chocolate Ganache Cake" title="Remove photo">✕</button>
+                <button type="button" class="cake-photo-trigger" onclick="openCakeLightboxById('cake-chocolate')" aria-label="View Dark Chocolate Ganache Cake larger">
+                  <div class="cake-photo-frame">
+                    <img data-cake-id="cake-chocolate" src="/src/assets/images/cake_chocolate_ganache_1795094209775.jpg" alt="Dark Chocolate Ganache Cake" referrerpolicy="no-referrer" />
+                  </div>
+                </button>
+                <div class="cake-photo-caption">
+                  <div class="cake-photo-info">
+                    <span class="cake-photo-title">Dark Chocolate Ganache Cake</span>
+                    <span class="cake-photo-meta-text">Cakes · Rich cocoa drip</span>
+                  </div>
+                  <select class="cake-category-select" aria-label="Category for Dark Chocolate Ganache Cake" onchange="updateCakePhotoCategory('cake-chocolate', this.value)">
+                    <option value="Cakes" selected>Cakes</option>
+                    <option value="Cupcake &amp; Muffin">Cupcake &amp; Muffin</option>
+                    <option value="Desserts">Desserts</option>
+                  </select>
+                </div>
+              </div>
+              <div class="cake-photo-card" data-default-cake-id="cake-cookies" data-default-title="Butter &amp; Dark Chocolate Chunk Cookies" data-default-category="Cupcake &amp; Muffin" data-default-note="Small-batch homemade bakes">
+                <button type="button" class="cake-photo-remove-btn" onclick="removeCakePhotoById('cake-cookies')" aria-label="Remove Butter &amp; Dark Chocolate Chunk Cookies" title="Remove photo">✕</button>
+                <button type="button" class="cake-photo-trigger" onclick="openCakeLightboxById('cake-cookies')" aria-label="View Butter &amp; Dark Chocolate Chunk Cookies larger">
+                  <div class="cake-photo-frame">
+                    <img data-cake-id="cake-cookies" src="/src/assets/images/cake_artisan_cookies_1795098971032.jpg" alt="Butter &amp; Dark Chocolate Chunk Cookies" referrerpolicy="no-referrer" />
+                  </div>
+                </button>
+                <div class="cake-photo-caption">
+                  <div class="cake-photo-info">
+                    <span class="cake-photo-title">Butter &amp; Dark Chocolate Chunk Cookies</span>
+                    <span class="cake-photo-meta-text">Cupcake &amp; Muffin · Small-batch homemade</span>
+                  </div>
+                  <select class="cake-category-select" aria-label="Category for Butter &amp; Dark Chocolate Chunk Cookies" onchange="updateCakePhotoCategory('cake-cookies', this.value)">
+                    <option value="Cakes">Cakes</option>
+                    <option value="Cupcake &amp; Muffin" selected>Cupcake &amp; Muffin</option>
+                    <option value="Desserts">Desserts</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
             <div class="milestone-footer">
-              <span class="milestone-impact">Cross-Functional Sync · Zero Downtime</span>
-              <span>Petaling Jaya / KL</span>
+              <span class="milestone-impact">Made to Order · Petaling Jaya</span>
+              <a href="#contact" class="direct-link" onclick="prefillPreOrder()">Pre-Order Inquiry →</a>
             </div>
           </article>
 
-          <!-- Item 2: Travel -->
-          <article class="milestone-card" data-category="travel">
+          <!-- Highlight 1 -->
+          <article class="milestone-card" data-category="quality">
             <div class="milestone-meta">
-              <span>Family Travel Planning</span>
+              <span>Signature Standard</span>
               <span aria-hidden="true">·</span>
-              <span>2022 – 2024</span>
+              <span>Every Batch</span>
             </div>
-            <h3 class="milestone-title">Multi-Generational Expedition Blueprint (Asia & Europe)</h3>
+            <h3 class="milestone-title">Produce High Quality Cakes &amp; Desserts</h3>
             <p class="milestone-desc">
-              Designed and led comprehensive family expeditions across Japan, Taiwan, and Switzerland for multi-branch family groups spanning ages 6 to 78, integrating accessibility transit, dietary care, and rich local cultural exchanges.
+              Dedicated to producing high-quality cakes and desserts from scratch—focusing on refined flavor balance, tender textures, and fresh small-batch consistency in every order.
             </p>
             <div class="milestone-footer">
-              <span class="milestone-impact">5 Countries · 100% Family Harmony</span>
-              <span>Global Expeditions</span>
-            </div>
-          </article>
-
-          <!-- Item 3: Education -->
-          <article class="milestone-card" data-category="education">
-            <div class="milestone-meta">
-              <span>Primary Education & STEM</span>
-              <span aria-hidden="true">·</span>
-              <span>2020 – Present</span>
-            </div>
-            <h3 class="milestone-title">Foundational Logic & Problem-Solving Mentorship</h3>
-            <p class="milestone-desc">
-              Developed customized logic reasoning modules and mathematics coaching frameworks for primary students in Petaling Jaya, helping over 40 young learners turn math anxiety into confidence and curiosity.
-            </p>
-            <div class="milestone-footer">
-              <span class="milestone-impact">40+ Students Mentored · Joyful Mastery</span>
+              <span class="milestone-impact">Made to Order</span>
               <span>Petaling Jaya</span>
             </div>
           </article>
 
-          <!-- Item 4: Community -->
-          <article class="milestone-card" data-category="operations">
+          <!-- Highlight 2 -->
+          <article class="milestone-card" data-category="craft">
             <div class="milestone-meta">
-              <span>Community Contribution</span>
+              <span>Creative Craft</span>
               <span aria-hidden="true">·</span>
-              <span>2019 – 2022</span>
+              <span>Ongoing Passion</span>
             </div>
-            <h3 class="milestone-title">Grassroots Community Program Coordination</h3>
+            <h3 class="milestone-title">Creative &amp; Beautiful Cake Design</h3>
             <p class="milestone-desc">
-              Volunteered and consulted on operational setups for local community programs and educational workshops, standardizing volunteer coordination pipelines and inventory tracking procedures.
+              Continuing to imagine, refine, and handcraft creative and beautiful cake designs—bringing joy to birthdays, family gatherings, and celebrations with thoughtful visual artistry.
             </p>
             <div class="milestone-footer">
-              <span class="milestone-impact">Community Impact · Process Standardization</span>
-              <span>Selangor</span>
+              <span class="milestone-impact">Artisanal Cake Art</span>
+              <span>Every Celebration</span>
+            </div>
+          </article>
+
+          <!-- Highlight 3 -->
+          <article class="milestone-card" data-category="craft">
+            <div class="milestone-meta">
+              <span>Pure Ingredients</span>
+              <span aria-hidden="true">·</span>
+              <span>Zero Shortcuts</span>
+            </div>
+            <h3 class="milestone-title">Using All Non-Artificial Material</h3>
+            <p class="milestone-desc">
+              Committed to using all non-artificial materials and wholesome ingredients across every cake and dessert—ensuring authentic, natural flavor you can feel confident sharing with loved ones.
+            </p>
+            <div class="milestone-footer">
+              <span class="milestone-impact">100% Non-Artificial</span>
+              <span>Clean Baking</span>
             </div>
           </article>
         </div>
@@ -1646,33 +2216,44 @@
       <div class="container">
         <div class="contact-card-box">
           <div class="contact-grid">
-            <!-- Left Info & Copy Email -->
+            <!-- Left Info & Copy Link -->
             <div class="contact-info">
               <span class="section-eyebrow">Get in Touch</span>
-              <h2 class="contact-info-title">Let's discuss an operational challenge, family journey, or learning project.</h2>
+              <h2 class="contact-info-title">Let's connect for custom cakes, desserts, and pre-order inquiries.</h2>
               <p class="contact-info-copy">
-                I am always glad to connect with fellow organizers, families planning complex travels, or parents seeking thoughtful tutoring for their children. Feel free to send an email or leave a note below.
+                Planning a celebration or craving freshly baked cakes and desserts made with all non-artificial ingredients in Petaling Jaya? Reach out on Facebook or prepare your order details here.
               </p>
 
               <div class="contact-direct-strip">
-                <!-- Email -->
+                <!-- Facebook / Primary Social -->
                 <div class="direct-item">
                   <div class="direct-item-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
                   </div>
                   <div>
-                    <div style="font-size:0.75rem; color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.05em;">Direct Email</div>
+                    <div style="font-size:0.75rem; color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.05em;">Facebook</div>
                     <div class="email-copy-wrapper">
-                      <a href="mailto:penny.thampy@gmail.com" class="direct-link" id="contact-email-link">penny.thampy@gmail.com</a>
-                      <button class="btn-copy-email" onclick="copyEmailToClipboard()" aria-label="Copy email address to clipboard">
+                      <a href="https://www.facebook.com/share/18avg4cSQH/" target="_blank" rel="noopener noreferrer" class="direct-link" id="contact-social-link">facebook.com/share/18avg4cSQH/</a>
+                      <button type="button" class="btn-copy-email" onclick="copyContactToClipboard()" aria-label="Copy Facebook link to clipboard">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                        <span>Copy</span>
+                        <span>Copy Link</span>
                       </button>
                       <span class="copy-toast" id="copy-toast" aria-live="polite">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                         <span>Copied!</span>
                       </span>
                     </div>
+                  </div>
+                </div>
+
+                <!-- Optional Email (shown automatically if added in Customize drawer) -->
+                <div class="direct-item" id="contact-email-row" style="display:none;">
+                  <div class="direct-item-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  </div>
+                  <div>
+                    <div style="font-size:0.75rem; color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.05em;">Direct Email</div>
+                    <a href="" class="direct-link" id="contact-email-link"></a>
                   </div>
                 </div>
 
@@ -1683,18 +2264,7 @@
                   </div>
                   <div>
                     <div style="font-size:0.75rem; color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.05em;">Based In</div>
-                    <div class="direct-link" id="contact-location-text">Petaling Jaya, Selangor, Malaysia</div>
-                  </div>
-                </div>
-
-                <!-- LinkedIn / Social -->
-                <div class="direct-item">
-                  <div class="direct-item-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                  </div>
-                  <div>
-                    <div style="font-size:0.75rem; color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.05em;">Professional Network</div>
-                    <a href="https://linkedin.com/in/pennythampy" target="_blank" rel="noopener noreferrer" class="direct-link" id="contact-linkedin-link">linkedin.com/in/pennythampy</a>
+                    <div class="direct-link" id="contact-location-text">Petaling Jaya, Malaysia</div>
                   </div>
                 </div>
               </div>
@@ -1708,32 +2278,33 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="form-email">Your Email Address</label>
-                <input class="form-input" type="email" id="form-email" required placeholder="you@example.com" />
+                <label class="form-label" for="form-contact">Your Phone or Email</label>
+                <input class="form-input" type="text" id="form-contact" required placeholder="e.g. 012-345 6789 or you@example.com" />
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="form-topic">Area of Interest</label>
+                <label class="form-label" for="form-topic">Order Category</label>
                 <select class="form-select" id="form-topic">
-                  <option value="Project Coordination & Operations">Project Coordination & Operations</option>
-                  <option value="Family Travel Planning">Family & Multi-Gen Travel Planning</option>
-                  <option value="Primary Logic Tutoring">Primary Education & Logic Tutoring</option>
-                  <option value="General Conversation">General Conversation / Advisory</option>
+                  <option value="Pre-Order Cakes">Pre-Order Cakes</option>
+                  <option value="Pre-Order Desserts">Pre-Order Desserts</option>
+                  <option value="Cupcake & Muffin Orders">Cupcake &amp; Muffin Orders</option>
+                  <option value="Creative Cake Design">Creative Cake Design</option>
+                  <option value="General Inquiry">General Inquiry</option>
                 </select>
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="form-message">Brief Note / Question</label>
-                <textarea class="form-textarea" id="form-message" required placeholder="Share a few details about what you have in mind..."></textarea>
+                <label class="form-label" for="form-message">Order Details / Question</label>
+                <textarea class="form-textarea" id="form-message" required placeholder="Share your preferred flavor, date needed, design idea, or serving size..."></textarea>
               </div>
 
               <button type="submit" class="form-submit-btn">
-                <span>Send Message</span>
+                <span>Copy Inquiry for Facebook</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
               </button>
 
               <div class="form-status-msg" id="form-status-msg">
-                ✓ Thank you! Your email client has been prepared, or note acknowledged. Looking forward to connecting!
+                ✓ Inquiry copied! Paste it directly in a message on <a href="https://www.facebook.com/share/18avg4cSQH/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; color:inherit; font-weight:600;">Double E Desserts &amp; Cakes Facebook</a>.
               </div>
             </form>
           </div>
@@ -1743,13 +2314,41 @@
   </main>
 
   <!-- ==============================================
+       CAKE GALLERY LIGHTBOX MODAL
+       ============================================== -->
+  <div class="cake-lightbox" id="cake-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" onclick="handleLightboxBackdrop(event)">
+    <div class="cake-lightbox-dialog">
+      <button class="cake-lightbox-close" onclick="closeCakeLightbox()" aria-label="Close photo viewer">✕</button>
+      <div class="cake-lightbox-stage">
+        <button class="cake-lightbox-nav cake-lightbox-prev" onclick="stepCakeLightbox(-1)" aria-label="Previous cake photo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <img id="lightbox-img" src="" alt="Cake photo" referrerpolicy="no-referrer" />
+        <button class="cake-lightbox-nav cake-lightbox-next" onclick="stepCakeLightbox(1)" aria-label="Next cake photo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+      <div class="cake-lightbox-bar">
+        <div>
+          <div class="cake-lightbox-title" id="lightbox-title">Cake Design</div>
+          <div class="cake-lightbox-meta" id="lightbox-meta">Double E Desserts &amp; Cakes · Petaling Jaya</div>
+        </div>
+        <a href="#contact" class="btn-header-cta" onclick="inquireCurrentLightboxCake()">
+          <span>Pre-Order This Bake</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================================
        FOOTER
        ============================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-inner">
         <p class="footer-copy" id="footer-copy-text">
-          © 2026 Penny Thampy. Designed with thoughtful editorial intention in Petaling Jaya, Malaysia.
+          © 2026 Double E Desserts &amp; Cakes. Petaling Jaya, Malaysia.
         </p>
 
         <ul class="footer-links">
@@ -1774,30 +2373,30 @@
        ============================================== -->
   <button class="editor-trigger-btn" id="editor-trigger" onclick="toggleEditorDrawer()" aria-label="Customize details and export single-file HTML">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-    <span>Customize & Export</span>
+    <span>Customize &amp; Export</span>
   </button>
 
   <div class="editor-drawer-overlay" id="drawer-overlay" onclick="toggleEditorDrawer(false)"></div>
 
-  <aside class="editor-drawer" id="editor-drawer" aria-label="Personal Details Customizer">
+  <aside class="editor-drawer" id="editor-drawer" aria-label="Bakery Details Customizer">
     <div class="drawer-header">
-      <h3 class="drawer-title">Personalize & Export</h3>
+      <h3 class="drawer-title">Personalize &amp; Export</h3>
       <button class="drawer-close-btn" onclick="toggleEditorDrawer(false)" aria-label="Close drawer">✕</button>
     </div>
 
     <div class="drawer-body">
       <div class="drawer-help-text">
-        Edit any details below to see the website update live. When ready, click <strong>Download index.html</strong> to get your standalone single file ready to open in any web browser!
+        Edit any details below to see the website update live. When ready, click <strong>Download Standalone index.html</strong> to save your single-file site!
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="edit-name">Full Name</label>
-        <input class="form-input" id="edit-name" value="Penny Thampy" oninput="updateLiveDetails()" />
+        <label class="form-label" for="edit-name">Brand / Full Name</label>
+        <input class="form-input" id="edit-name" value="Double E Desserts &amp; Cakes" oninput="updateLiveDetails()" />
       </div>
 
       <div class="form-group">
         <label class="form-label" for="edit-role">Role / Title</label>
-        <input class="form-input" id="edit-role" value="Operations Specialist / Creative Consultant" oninput="updateLiveDetails()" />
+        <input class="form-input" id="edit-role" value="Baker" oninput="updateLiveDetails()" />
       </div>
 
       <div class="form-group">
@@ -1806,23 +2405,36 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="edit-email">Email Address</label>
-        <input class="form-input" id="edit-email" value="penny.thampy@gmail.com" oninput="updateLiveDetails()" />
+        <label class="form-label" for="edit-email">Optional Email Address</label>
+        <input class="form-input" id="edit-email" value="" placeholder="Leave blank to use Facebook only" oninput="updateLiveDetails()" />
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="edit-linkedin">LinkedIn / Social URL</label>
-        <input class="form-input" id="edit-linkedin" value="https://linkedin.com/in/pennythampy" oninput="updateLiveDetails()" />
+        <label class="form-label" for="edit-social">Facebook / Social URL</label>
+        <input class="form-input" id="edit-social" value="https://www.facebook.com/share/18avg4cSQH/" oninput="updateLiveDetails()" />
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="edit-bio">Short Bio / Value Proposition</label>
-        <textarea class="form-textarea" id="edit-bio" oninput="updateLiveDetails()">Bridging systematic operational rigor with a genuine human touch. Dedicated to seamless project execution, memorable multi-generational journeys, and empowering young minds through foundational logic.</textarea>
+        <label class="form-label" for="edit-bio">Short Bio</label>
+        <textarea class="form-textarea" id="edit-bio" oninput="updateLiveDetails()">Based in Petaling Jaya, Malaysia, Double E Desserts &amp; Cakes is dedicated to producing high-quality handcrafted cakes and desserts—pairing creative, beautiful cake designs with all non-artificial materials for every celebration.</textarea>
       </div>
 
       <div class="form-group">
         <label class="form-label" for="edit-avatar-url">Optional Profile Photo URL (or leave blank for monogram)</label>
         <input class="form-input" id="edit-avatar-url" placeholder="https://example.com/your-photo.jpg" oninput="updateLiveDetails()" />
+      </div>
+
+      <hr class="drawer-divider" />
+
+      <div class="form-group">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <label class="form-label">Pre-Order Cake Photos</label>
+          <label class="btn-upload-cake" for="drawer-cake-upload" style="padding:0.35rem 0.7rem; font-size:0.75rem;">
+            <span>+ Upload Photos</span>
+          </label>
+          <input type="file" id="drawer-cake-upload" accept="image/*" multiple style="display:none;" onchange="handleCakePhotoUpload(event)" />
+        </div>
+        <div class="drawer-cake-list" id="drawer-cake-list"></div>
       </div>
     </div>
 
@@ -1857,7 +2469,9 @@
     function closeMobileMenu() {
       if (mobileDrawer) {
         mobileDrawer.classList.remove('is-open');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        if (mobileMenuBtn) {
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
         mobileDrawer.setAttribute('aria-hidden', 'true');
       }
     }
@@ -1881,12 +2495,12 @@
       });
     }
 
-    // Copy Email to clipboard with visual feedback
-    function copyEmailToClipboard() {
-      const emailElem = document.getElementById('contact-email-link');
-      const emailText = emailElem ? emailElem.textContent.trim() : 'penny.thampy@gmail.com';
-      
-      navigator.clipboard.writeText(emailText).then(() => {
+    // Copy Facebook link to clipboard with visual feedback
+    function copyContactToClipboard() {
+      const socialElem = document.getElementById('contact-social-link');
+      const linkText = socialElem ? socialElem.href : 'https://www.facebook.com/share/18avg4cSQH/';
+
+      navigator.clipboard.writeText(linkText).then(() => {
         const toast = document.getElementById('copy-toast');
         if (toast) {
           toast.classList.add('is-visible');
@@ -1895,7 +2509,7 @@
           }, 2400);
         }
       }).catch(err => {
-        console.error('Failed to copy email:', err);
+        console.error('Failed to copy link:', err);
       });
     }
 
@@ -1903,24 +2517,33 @@
     function handleContactSubmit(event) {
       event.preventDefault();
       const name = document.getElementById('form-name').value.trim();
-      const email = document.getElementById('form-email').value.trim();
+      const contact = document.getElementById('form-contact').value.trim();
       const topic = document.getElementById('form-topic').value;
       const message = document.getElementById('form-message').value.trim();
+      const brandName = document.getElementById('edit-name')?.value.trim() || 'Double E Desserts & Cakes';
+      const recipientEmail = document.getElementById('edit-email')?.value.trim() || '';
+      const socialUrl = document.getElementById('edit-social')?.value.trim() || 'https://www.facebook.com/share/18avg4cSQH/';
 
-      const recipient = document.getElementById('edit-email')?.value.trim() || 'penny.thampy@gmail.com';
-      const subject = encodeURIComponent(`[Inquiry via Website] ${topic} - from ${name}`);
-      const body = encodeURIComponent(`Hi Penny,\n\nName: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${message}\n`);
-      
+      const formattedInquiry = `Hi ${brandName},\n\nName: ${name}\nContact: ${contact}\nOrder Category: ${topic}\n\nDetails:\n${message}`;
       const statusMsg = document.getElementById('form-status-msg');
-      if (statusMsg) {
-        statusMsg.classList.add('is-visible');
-        setTimeout(() => {
-          statusMsg.classList.remove('is-visible');
-        }, 5000);
-      }
 
-      // Open email client
-      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+      if (recipientEmail) {
+        const subject = encodeURIComponent(`[Order Inquiry] ${topic} - from ${name}`);
+        const body = encodeURIComponent(formattedInquiry);
+        if (statusMsg) {
+          statusMsg.innerHTML = '✓ Thank you! Your email client has been prepared. Looking forward to baking for you!';
+          statusMsg.classList.add('is-visible');
+          setTimeout(() => statusMsg.classList.remove('is-visible'), 5500);
+        }
+        window.location.href = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
+      } else {
+        navigator.clipboard?.writeText(formattedInquiry).catch(() => {});
+        if (statusMsg) {
+          statusMsg.innerHTML = `✓ Inquiry copied! Paste it directly in a message on <a href="${escapeHtmlAttr(socialUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; color:inherit; font-weight:600;">${escapeHtmlAttr(brandName)} Facebook</a>.`;
+          statusMsg.classList.add('is-visible');
+          setTimeout(() => statusMsg.classList.remove('is-visible'), 6500);
+        }
+      }
     }
 
     // Customizer Drawer logic
@@ -1938,18 +2561,373 @@
       }
     }
 
+    // --------------------------------------------------
+    // PRE-ORDER CAKE GALLERY STATE, CATEGORIES & HANDLERS
+    // --------------------------------------------------
+    const CAKE_STORAGE_KEY = 'penny_tham_cake_gallery_v2';
+    const CAKE_CATEGORIES = ['Cakes', 'Cupcake & Muffin', 'Desserts'];
+    const DEFAULT_CAKE_GALLERY = Array.from(document.querySelectorAll('#cake-gallery-grid .cake-photo-card')).map((card, idx) => {
+      const img = card.querySelector('img');
+      const rawCat = card.getAttribute('data-default-category') || 'Cakes';
+      return {
+        id: card.getAttribute('data-default-cake-id') || ('cake-' + idx),
+        title: card.getAttribute('data-default-title') || (img ? img.alt : 'Homemade Cake'),
+        category: CAKE_CATEGORIES.includes(rawCat) ? rawCat : 'Cakes',
+        note: card.getAttribute('data-default-note') || 'Pre-Order Cakes & Desserts · Petaling Jaya',
+        src: img ? img.getAttribute('src') : ''
+      };
+    });
+
+    let cakeGalleryItems = loadCakeGallery();
+    let activeCakeCategoryFilter = 'All';
+    let activeLightboxIndex = 0;
+
+    function loadCakeGallery() {
+      try {
+        const saved = localStorage.getItem(CAKE_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map(item => {
+              const mappedCat = item.category === 'Cookies' ? 'Cupcake & Muffin' : item.category;
+              return {
+                ...item,
+                category: CAKE_CATEGORIES.includes(mappedCat) ? mappedCat : 'Cakes'
+              };
+            });
+          }
+        }
+      } catch (e) {
+        console.warn('Could not read saved cake gallery:', e);
+      }
+      return DEFAULT_CAKE_GALLERY.map(item => ({ ...item }));
+    }
+
+    function saveCakeGallery() {
+      try {
+        localStorage.setItem(CAKE_STORAGE_KEY, JSON.stringify(cakeGalleryItems));
+      } catch (e) {
+        console.warn('Gallery too large for localStorage; photos will remain active in this session and export:', e);
+      }
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function getFilteredCakeItems() {
+      if (activeCakeCategoryFilter === 'All') return cakeGalleryItems;
+      return cakeGalleryItems.filter(item => item.category === activeCakeCategoryFilter);
+    }
+
+    function buildCategoryOptionsHtml(selectedCategory) {
+      return CAKE_CATEGORIES.map(cat =>
+        `<option value="${escapeHtmlAttr(cat)}"${cat === selectedCategory ? ' selected' : ''}>${escapeHtmlAttr(cat)}</option>`
+      ).join('');
+    }
+
+    function setCakeGalleryFilter(category) {
+      activeCakeCategoryFilter = category;
+      const uploadSelect = document.getElementById('upload-cake-category');
+      if (uploadSelect && CAKE_CATEGORIES.includes(category)) {
+        uploadSelect.value = category;
+      }
+      renderCakeGallery();
+    }
+
+    function updateCakeGalleryTabCounts() {
+      const counts = { All: cakeGalleryItems.length, Cakes: 0, 'Cupcake & Muffin': 0, Desserts: 0 };
+      cakeGalleryItems.forEach(item => {
+        const cat = CAKE_CATEGORIES.includes(item.category) ? item.category : 'Cakes';
+        counts[cat] = (counts[cat] || 0) + 1;
+      });
+
+      document.querySelectorAll('#cake-gallery-tabs .gallery-tab-btn').forEach(btn => {
+        const filterKey = btn.getAttribute('data-gallery-filter');
+        const isActive = filterKey === activeCakeCategoryFilter;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+        const countSpan = btn.querySelector('.gallery-tab-count');
+        if (countSpan && filterKey in counts) {
+          countSpan.textContent = String(counts[filterKey]);
+        }
+      });
+
+      const summary = document.getElementById('gallery-filter-summary');
+      if (summary) {
+        const visibleCount = getFilteredCakeItems().length;
+        const unit = visibleCount === 1 ? 'item' : 'items';
+        summary.textContent = activeCakeCategoryFilter === 'All'
+          ? `Showing all ${visibleCount} ${unit}`
+          : `Showing ${visibleCount} ${activeCakeCategoryFilter.toLowerCase()} ${unit}`;
+      }
+    }
+
+    function renderCakeGallery() {
+      updateCakeGalleryTabCounts();
+
+      const grid = document.getElementById('cake-gallery-grid');
+      const filteredItems = getFilteredCakeItems();
+      if (grid) {
+        if (filteredItems.length === 0) {
+          const emptyHint = activeCakeCategoryFilter === 'All'
+            ? 'No photos yet. Click <strong>Add Photos</strong> above to upload pictures of your cakes, cookies, and desserts.'
+            : `No photos in <strong>${escapeHtmlAttr(activeCakeCategoryFilter)}</strong> yet. Upload a photo or reassign an item's category.`;
+          grid.innerHTML = `
+            <div style="grid-column:1 / -1; padding:2.25rem 1.5rem; text-align:center; border:1px dashed var(--color-border-strong); border-radius:var(--radius-md); color:var(--color-text-muted); font-size:0.9rem;">
+              ${emptyHint}
+            </div>`;
+        } else {
+          grid.innerHTML = filteredItems.map(item => `
+            <div class="cake-photo-card" data-cake-card-id="${escapeHtmlAttr(item.id)}">
+              <button type="button" class="cake-photo-remove-btn" onclick="removeCakePhotoById('${escapeHtmlAttr(item.id)}')" aria-label="Remove ${escapeHtmlAttr(item.title)}" title="Remove photo">✕</button>
+              <button type="button" class="cake-photo-trigger" onclick="openCakeLightboxById('${escapeHtmlAttr(item.id)}')" aria-label="View ${escapeHtmlAttr(item.title)} larger">
+                <div class="cake-photo-frame">
+                  <img
+                    data-cake-id="${escapeHtmlAttr(item.id)}"
+                    src="${escapeHtmlAttr(item.src)}"
+                    alt="${escapeHtmlAttr(item.title)}"
+                    referrerpolicy="no-referrer"
+                    onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'cake-photo-fallback\\'><span>${escapeHtmlAttr(item.title)}</span></div>';"
+                  />
+                </div>
+              </button>
+              <div class="cake-photo-caption">
+                <div class="cake-photo-info">
+                  <span class="cake-photo-title">${escapeHtmlAttr(item.title)}</span>
+                  <span class="cake-photo-meta-text">${escapeHtmlAttr(item.category)} · ${escapeHtmlAttr(item.note || 'Made to order')}</span>
+                </div>
+                <select
+                  class="cake-category-select"
+                  aria-label="Category for ${escapeHtmlAttr(item.title)}"
+                  onchange="updateCakePhotoCategory('${escapeHtmlAttr(item.id)}', this.value)"
+                >
+                  ${buildCategoryOptionsHtml(item.category)}
+                </select>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      const drawerList = document.getElementById('drawer-cake-list');
+      if (drawerList) {
+        drawerList.innerHTML = cakeGalleryItems.map(item => `
+          <div class="drawer-cake-row">
+            <img class="drawer-cake-thumb" data-cake-id="${escapeHtmlAttr(item.id)}" src="${escapeHtmlAttr(item.src)}" alt="${escapeHtmlAttr(item.title)}" referrerpolicy="no-referrer" />
+            <input
+              class="drawer-cake-input"
+              type="text"
+              value="${escapeHtmlAttr(item.title)}"
+              aria-label="Photo caption"
+              oninput="renameCakePhotoById('${escapeHtmlAttr(item.id)}', this.value)"
+            />
+            <select
+              class="drawer-cake-select"
+              aria-label="Category for ${escapeHtmlAttr(item.title)}"
+              onchange="updateCakePhotoCategory('${escapeHtmlAttr(item.id)}', this.value)"
+            >
+              ${buildCategoryOptionsHtml(item.category)}
+            </select>
+            <button type="button" class="drawer-cake-del" onclick="removeCakePhotoById('${escapeHtmlAttr(item.id)}')" aria-label="Delete photo" title="Remove">✕</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            const maxDim = 1200;
+            let width = img.width;
+            let height = img.height;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+              ctx.drawImage(img, 0, 0, width, height);
+              resolve(canvas.toDataURL('image/jpeg', 0.84));
+            } else {
+              resolve(e.target.result);
+            }
+          };
+          img.onerror = () => resolve(e.target.result);
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleCakePhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const uploadSelect = document.getElementById('upload-cake-category');
+      const selectedUploadCategory = (uploadSelect && CAKE_CATEGORIES.includes(uploadSelect.value))
+        ? uploadSelect.value
+        : (CAKE_CATEGORIES.includes(activeCakeCategoryFilter) ? activeCakeCategoryFilter : 'Cakes');
+
+      for (const file of files) {
+        if (!file.type.startsWith('image/')) continue;
+        try {
+          const dataUrl = await compressImageFile(file);
+          const cleanName = file.name
+            .replace(/\.[^/.]+$/, '')
+            .replace(/[-_]+/g, ' ')
+            .replace(/\b\w/g, c => c.toUpperCase())
+            .trim() || 'Homemade Creation';
+
+          cakeGalleryItems.push({
+            id: 'cake-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            title: cleanName,
+            category: selectedUploadCategory,
+            note: 'Handcrafted Pre-Order · Petaling Jaya',
+            src: dataUrl
+          });
+        } catch (err) {
+          console.error('Could not load uploaded image:', err);
+        }
+      }
+
+      event.target.value = '';
+      if (activeCakeCategoryFilter !== 'All' && activeCakeCategoryFilter !== selectedUploadCategory) {
+        activeCakeCategoryFilter = selectedUploadCategory;
+      }
+      saveCakeGallery();
+      renderCakeGallery();
+    }
+
+    function updateCakePhotoCategory(id, newCategory) {
+      const item = cakeGalleryItems.find(entry => entry.id === id);
+      if (!item || !CAKE_CATEGORIES.includes(newCategory)) return;
+      item.category = newCategory;
+      saveCakeGallery();
+      renderCakeGallery();
+    }
+
+    function renameCakePhotoById(id, newTitle) {
+      const item = cakeGalleryItems.find(entry => entry.id === id);
+      if (!item) return;
+      item.title = newTitle.trim() || 'Homemade Creation';
+      saveCakeGallery();
+      const card = document.querySelector(`#cake-gallery-grid .cake-photo-card[data-cake-card-id="${id}"]`);
+      if (card) {
+        const titleSpan = card.querySelector('.cake-photo-title');
+        if (titleSpan) titleSpan.textContent = item.title;
+      }
+    }
+
+    function removeCakePhotoById(id) {
+      const index = cakeGalleryItems.findIndex(entry => entry.id === id);
+      if (index === -1) return;
+      cakeGalleryItems.splice(index, 1);
+      saveCakeGallery();
+      renderCakeGallery();
+    }
+
+    function openCakeLightboxById(id) {
+      const filtered = getFilteredCakeItems();
+      const idx = filtered.findIndex(item => item.id === id);
+      openCakeLightbox(idx >= 0 ? idx : 0);
+    }
+
+    function openCakeLightbox(index) {
+      const filtered = getFilteredCakeItems();
+      if (!filtered.length) return;
+      activeLightboxIndex = ((index % filtered.length) + filtered.length) % filtered.length;
+      const item = filtered[activeLightboxIndex];
+      const lightbox = document.getElementById('cake-lightbox');
+      const img = document.getElementById('lightbox-img');
+      const title = document.getElementById('lightbox-title');
+      const meta = document.getElementById('lightbox-meta');
+      if (img) {
+        img.src = item.src;
+        img.alt = item.title;
+      }
+      if (title) title.textContent = item.title;
+      if (meta) meta.textContent = `${item.category} · ${item.note || 'Pre-Order Cakes & Desserts'} · ${activeLightboxIndex + 1} of ${filtered.length}`;
+      if (lightbox) lightbox.classList.add('is-open');
+    }
+
+    function closeCakeLightbox() {
+      const lightbox = document.getElementById('cake-lightbox');
+      if (lightbox) lightbox.classList.remove('is-open');
+    }
+
+    function stepCakeLightbox(delta) {
+      const filtered = getFilteredCakeItems();
+      if (!filtered.length) return;
+      openCakeLightbox(activeLightboxIndex + delta);
+    }
+
+    function handleLightboxBackdrop(event) {
+      if (event.target && event.target.id === 'cake-lightbox') {
+        closeCakeLightbox();
+      }
+    }
+
+    function inquireCurrentLightboxCake() {
+      const filtered = getFilteredCakeItems();
+      const item = filtered[activeLightboxIndex];
+      closeCakeLightbox();
+      prefillPreOrder(item ? item.title : '');
+    }
+
+    document.addEventListener('keydown', function(event) {
+      const lightbox = document.getElementById('cake-lightbox');
+      if (!lightbox || !lightbox.classList.contains('is-open')) return;
+      if (event.key === 'Escape') closeCakeLightbox();
+      if (event.key === 'ArrowLeft') stepCakeLightbox(-1);
+      if (event.key === 'ArrowRight') stepCakeLightbox(1);
+    });
+
+    // Pre-select pre-order topic in contact form
+    function prefillPreOrder(cakeTitle) {
+      const topicSelect = document.getElementById('form-topic');
+      if (topicSelect) {
+        topicSelect.value = 'Pre-Order Cakes';
+      }
+      const messageInput = document.getElementById('form-message');
+      if (messageInput) {
+        if (cakeTitle) {
+          messageInput.value = `Hi Double E Desserts & Cakes, I would love to inquire about pre-ordering "${cakeTitle}".\n\nDate needed:\nServing size / design notes:`;
+        }
+        messageInput.focus({ preventScroll: true });
+      }
+    }
+
     // Live update of DOM from drawer inputs
     function updateLiveDetails() {
-      const name = document.getElementById('edit-name').value.trim() || 'Penny Thampy';
-      const role = document.getElementById('edit-role').value.trim() || 'Operations Specialist';
+      const name = document.getElementById('edit-name').value.trim() || 'Double E Desserts & Cakes';
+      const role = document.getElementById('edit-role').value.trim() || 'Baker';
       const location = document.getElementById('edit-location').value.trim() || 'Petaling Jaya, Malaysia';
-      const email = document.getElementById('edit-email').value.trim() || 'penny.thampy@gmail.com';
-      const linkedin = document.getElementById('edit-linkedin').value.trim() || 'https://linkedin.com/in/pennythampy';
+      const email = document.getElementById('edit-email').value.trim();
+      const social = document.getElementById('edit-social').value.trim() || 'https://www.facebook.com/share/18avg4cSQH/';
       const bio = document.getElementById('edit-bio').value.trim();
       const avatarUrl = document.getElementById('edit-avatar-url').value.trim();
 
-      // Compute initials
-      const initials = name.split(' ').filter(Boolean).map(n => n[0].toUpperCase()).slice(0, 2).join('') || 'PT';
+      // Compute initials ("Double E ..." -> "EE")
+      const initials = /^double\s+e\b/i.test(name)
+        ? 'EE'
+        : (name.split(' ').filter(Boolean).map(n => n[0].toUpperCase()).slice(0, 2).join('') || 'EE');
 
       // Navigation
       const navMonogram = document.getElementById('nav-monogram');
@@ -1959,11 +2937,11 @@
 
       // Hero
       const heroRole = document.getElementById('hero-kicker-role');
-      if (heroRole) heroRole.textContent = role.split('/')[0].trim();
+      if (heroRole) heroRole.textContent = `${role.replace(/\s*\/\s*/g, ' · ')} · ${location}`;
       const heroBio = document.getElementById('hero-bio');
       if (heroBio) heroBio.textContent = bio;
       const heroLoc = document.getElementById('hero-location-text');
-      if (heroLoc) heroLoc.textContent = `📍 ${location}`;
+      if (heroLoc) heroLoc.textContent = location;
 
       // Visual profile card
       const profileName = document.getElementById('profile-name');
@@ -1977,62 +2955,121 @@
       const avatarContainer = document.getElementById('avatar-container');
       if (avatarContainer) {
         if (avatarUrl) {
-          avatarContainer.innerHTML = `<img src="${avatarUrl}" alt="${name}" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'avatar-placeholder\\'>${initials}</div>';"/>`;
+          avatarContainer.innerHTML = `<img src="${escapeHtmlAttr(avatarUrl)}" alt="${escapeHtmlAttr(name)}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'avatar-placeholder\\'>${initials}</div>';"/>`;
         } else {
           avatarContainer.innerHTML = `<div class="avatar-placeholder">${initials}</div>`;
         }
       }
 
-      // Contact info
+      // Optional Email row
+      const emailRow = document.getElementById('contact-email-row');
       const contactEmailLink = document.getElementById('contact-email-link');
-      if (contactEmailLink) {
-        contactEmailLink.textContent = email;
-        contactEmailLink.href = `mailto:${email}`;
+      if (emailRow && contactEmailLink) {
+        if (email) {
+          emailRow.style.display = 'flex';
+          contactEmailLink.textContent = email;
+          contactEmailLink.href = `mailto:${email}`;
+        } else {
+          emailRow.style.display = 'none';
+          contactEmailLink.textContent = '';
+          contactEmailLink.href = '';
+        }
       }
 
       const contactLoc = document.getElementById('contact-location-text');
       if (contactLoc) contactLoc.textContent = location;
 
-      const contactLinkedIn = document.getElementById('contact-linkedin-link');
-      if (contactLinkedIn) {
-        contactLinkedIn.href = linkedin;
-        contactLinkedIn.textContent = linkedin.replace(/^https?:\/\/(www\.)?/, '');
+      const contactSocial = document.getElementById('contact-social-link');
+      if (contactSocial) {
+        contactSocial.href = social;
+        contactSocial.textContent = social.replace(/^https?:\/\/(www\.)?/, '');
       }
 
       // Footer
       const footerCopy = document.getElementById('footer-copy-text');
       if (footerCopy) {
-        footerCopy.textContent = `© 2026 ${name}. Designed with thoughtful editorial intention in ${location}.`;
+        footerCopy.textContent = `© 2026 ${name}. ${location}.`;
       }
 
       // Page Title
-      document.title = `${name} | ${role}`;
+      document.title = `${name} | ${role.replace(/\s*\/\s*/g, ' · ')} · ${location}`;
     }
 
     // Reset details to defaults
     function resetToDefaults() {
-      document.getElementById('edit-name').value = 'Penny Thampy';
-      document.getElementById('edit-role').value = 'Operations Specialist / Creative Consultant';
+      document.getElementById('edit-name').value = 'Double E Desserts & Cakes';
+      document.getElementById('edit-role').value = 'Baker';
       document.getElementById('edit-location').value = 'Petaling Jaya, Malaysia';
-      document.getElementById('edit-email').value = 'penny.thampy@gmail.com';
-      document.getElementById('edit-linkedin').value = 'https://linkedin.com/in/pennythampy';
-      document.getElementById('edit-bio').value = 'Bridging systematic operational rigor with a genuine human touch. Dedicated to seamless project execution, memorable multi-generational journeys, and empowering young minds through foundational logic.';
+      document.getElementById('edit-email').value = '';
+      document.getElementById('edit-social').value = 'https://www.facebook.com/share/18avg4cSQH/';
+      document.getElementById('edit-bio').value = 'Based in Petaling Jaya, Malaysia, Double E Desserts & Cakes is dedicated to producing high-quality handcrafted cakes and desserts—pairing creative, beautiful cake designs with all non-artificial materials for every celebration.';
       document.getElementById('edit-avatar-url').value = '';
+      cakeGalleryItems = DEFAULT_CAKE_GALLERY.map(item => ({ ...item }));
+      activeCakeCategoryFilter = 'All';
+      try { localStorage.removeItem(CAKE_STORAGE_KEY); } catch (e) {}
+      renderCakeGallery();
       updateLiveDetails();
     }
 
-    // Download standalone index.html
-    function downloadCurrentHTML() {
-      // Clone the entire document
+    // Convert loaded gallery images to inline data URLs for standalone HTML export
+    function buildStandaloneExportHTML() {
       const clonedDoc = document.documentElement.cloneNode(true);
 
-      // Clean up drawer open state in export
       const drawer = clonedDoc.querySelector('#editor-drawer');
       if (drawer) drawer.classList.remove('is-open');
       const overlay = clonedDoc.querySelector('#drawer-overlay');
       if (overlay) overlay.classList.remove('is-open');
+      const lightbox = clonedDoc.querySelector('#cake-lightbox');
+      if (lightbox) lightbox.classList.remove('is-open');
 
-      const fullHtml = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+      const exportItems = cakeGalleryItems.map(item => {
+        if (item.src && item.src.startsWith('data:')) return { ...item };
+        const liveImg = document.querySelector(`#cake-gallery-grid img[data-cake-id="${item.id}"]`)
+          || document.querySelector(`#drawer-cake-list img[data-cake-id="${item.id}"]`);
+        if (liveImg && liveImg.complete && liveImg.naturalWidth > 0) {
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = liveImg.naturalWidth;
+            canvas.height = liveImg.naturalHeight;
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+              ctx.drawImage(liveImg, 0, 0);
+              return { ...item, src: canvas.toDataURL('image/jpeg', 0.85) };
+            }
+          } catch (e) {}
+        }
+        return { ...item };
+      });
+
+      const clonedGrid = clonedDoc.querySelector('#cake-gallery-grid');
+      if (clonedGrid) {
+        clonedGrid.innerHTML = exportItems.map(item => `
+          <div class="cake-photo-card" data-default-cake-id="${escapeHtmlAttr(item.id)}" data-default-title="${escapeHtmlAttr(item.title)}" data-default-category="${escapeHtmlAttr(item.category)}" data-default-note="${escapeHtmlAttr(item.note || 'Pre-Order Cakes & Desserts · Petaling Jaya')}">
+            <button type="button" class="cake-photo-remove-btn" onclick="removeCakePhotoById('${escapeHtmlAttr(item.id)}')" aria-label="Remove ${escapeHtmlAttr(item.title)}" title="Remove photo">✕</button>
+            <button type="button" class="cake-photo-trigger" onclick="openCakeLightboxById('${escapeHtmlAttr(item.id)}')" aria-label="View ${escapeHtmlAttr(item.title)} larger">
+              <div class="cake-photo-frame">
+                <img data-cake-id="${escapeHtmlAttr(item.id)}" src="${escapeHtmlAttr(item.src)}" alt="${escapeHtmlAttr(item.title)}" referrerpolicy="no-referrer" />
+              </div>
+            </button>
+            <div class="cake-photo-caption">
+              <div class="cake-photo-info">
+                <span class="cake-photo-title">${escapeHtmlAttr(item.title)}</span>
+                <span class="cake-photo-meta-text">${escapeHtmlAttr(item.category)} · ${escapeHtmlAttr(item.note || 'Made to order')}</span>
+              </div>
+              <select class="cake-category-select" aria-label="Category for ${escapeHtmlAttr(item.title)}" onchange="updateCakePhotoCategory('${escapeHtmlAttr(item.id)}', this.value)">
+                ${buildCategoryOptionsHtml(item.category)}
+              </select>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      return '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+    }
+
+    // Download standalone index.html
+    function downloadCurrentHTML() {
+      const fullHtml = buildStandaloneExportHTML();
       const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2046,13 +3083,7 @@
 
     // Copy full HTML to clipboard
     function copyFullHTMLToClipboard() {
-      const clonedDoc = document.documentElement.cloneNode(true);
-      const drawer = clonedDoc.querySelector('#editor-drawer');
-      if (drawer) drawer.classList.remove('is-open');
-      const overlay = clonedDoc.querySelector('#drawer-overlay');
-      if (overlay) overlay.classList.remove('is-open');
-
-      const fullHtml = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+      const fullHtml = buildStandaloneExportHTML();
       navigator.clipboard.writeText(fullHtml).then(() => {
         const btn = document.getElementById('btn-copy-html');
         if (btn) {
@@ -2066,6 +3097,9 @@
         console.error('Copy failed:', err);
       });
     }
+
+    // Initialize cake gallery on load
+    renderCakeGallery();
   </script>
 </body>
 </html>
